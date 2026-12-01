@@ -62,7 +62,7 @@ function CustomersContent() {
             placeholder="Search name or email…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-8 pr-3 py-2 border border-[#E5E7EB] dark:border-gray-700 rounded-lg text-sm w-64 bg-white dark:bg-gray-900 text-text dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-[#407E3C] transition-colors"
+            className="pl-8 pr-3 py-2 border border-[#E5E7EB] dark:border-gray-700 rounded-lg text-sm w-64 bg-white dark:bg-gray-900 text-text dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-primary transition-colors"
           />
         </div>
       </div>
@@ -72,7 +72,7 @@ function CustomersContent() {
           <thead>
             <tr className="border-b border-[#E5E7EB] dark:border-gray-700 bg-[#F9FAFB] dark:bg-gray-800/50">
               {['Name', 'Email', 'Role', 'Corporate', 'Licence', 'Joined'].map((h) => (
-                <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-[#9CA3AF] dark:text-gray-500 uppercase tracking-wider">{h}</th>
+                <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-[#9CA3AF] dark:text-gray-500">{h}</th>
               ))}
             </tr>
           </thead>
@@ -97,7 +97,7 @@ function CustomersContent() {
                 >
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-full bg-[#407E3C]/10 dark:bg-[#407E3C]/20 flex items-center justify-center text-[#407E3C] text-[10px] font-bold shrink-0">
+                      <div className="w-7 h-7 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary text-[10px] font-bold shrink-0">
                         {initials}
                       </div>
                       <span className="font-medium text-text dark:text-gray-100">{c.first_name} {c.last_name}</span>
@@ -114,7 +114,7 @@ function CustomersContent() {
                   <td className="px-4 py-3 text-text-muted dark:text-gray-400 text-sm">{corp?.company_name ?? '—'}</td>
                   <td className="px-4 py-3">
                     {c.licence_verified
-                      ? <span className="text-[#407E3C] font-semibold text-xs flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#407E3C]" />Verified</span>
+                      ? <span className="text-primary font-semibold text-xs flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-primary" />Verified</span>
                       : <span className="text-[#9CA3AF] dark:text-gray-500 text-xs">—</span>}
                   </td>
                   <td className="px-4 py-3 text-text-muted dark:text-gray-400 text-xs">{new Date(c.created_at).toLocaleDateString('en-DE')}</td>

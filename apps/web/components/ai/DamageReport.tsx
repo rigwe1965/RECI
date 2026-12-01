@@ -36,7 +36,7 @@ export default function DamageReportView({ report }: DamageReportProps) {
 
       {/* Confidence */}
       <div>
-        <p className="text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider mb-1.5">
+        <p className="text-xs font-semibold text-text-muted dark:text-gray-400 mb-1.5">
           AI Confidence
         </p>
         <ConfidenceBar confidence={report.confidence} />
@@ -45,7 +45,7 @@ export default function DamageReportView({ report }: DamageReportProps) {
       {/* Locations */}
       {report.new_damage && report.locations.length > 0 && (
         <div>
-          <p className="text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider mb-1">
+          <p className="text-xs font-semibold text-text-muted dark:text-gray-400 mb-1">
             Affected Areas
           </p>
           <ul className="space-y-1">
@@ -61,7 +61,7 @@ export default function DamageReportView({ report }: DamageReportProps) {
 
       {/* Reasoning */}
       <div>
-        <p className="text-xs font-semibold text-text-muted uppercase tracking-wider mb-1">
+        <p className="text-xs font-semibold text-text-muted mb-1">
           Assessment
         </p>
         <p className="text-sm text-text-muted dark:text-gray-400">{report.reasoning}</p>

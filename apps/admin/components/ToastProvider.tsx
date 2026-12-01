@@ -27,7 +27,7 @@ const ICONS: Record<ToastType, string> = {
 }
 
 const STYLES: Record<ToastType, string> = {
-  success: 'bg-[#407E3C] text-white',
+  success: 'bg-primary text-white',
   error: 'bg-red-600 text-white',
   info: 'bg-gray-800 text-white',
 }

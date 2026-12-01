@@ -1,4 +1,4 @@
-import { brand } from '@reci/utils'
+import { brand, brandColor } from '@reci/utils'
 import { ImageResponse } from 'next/og'
 
 export const runtime = 'edge'
@@ -15,7 +15,7 @@ export default function OGImage() {
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
-          backgroundColor: '#0F1A0E',
+          backgroundColor: '#0F1B2D',
           padding: '72px 80px',
           position: 'relative',
         }}
@@ -28,7 +28,7 @@ export default function OGImage() {
             left: 0,
             width: '6px',
             height: '100%',
-            backgroundColor: '#407E3C',
+            backgroundColor: brandColor.primary,
           }}
         />
 
@@ -41,7 +41,7 @@ export default function OGImage() {
             width: '480px',
             height: '480px',
             borderRadius: '50%',
-            backgroundColor: '#407E3C',
+            backgroundColor: brandColor.primary,
             opacity: 0.12,
           }}
         />
@@ -55,7 +55,7 @@ export default function OGImage() {
             width: '280px',
             height: '280px',
             borderRadius: '50%',
-            backgroundColor: '#407E3C',
+            backgroundColor: brandColor.primary,
             opacity: 0.08,
           }}
         />
@@ -67,7 +67,7 @@ export default function OGImage() {
               width: '48px',
               height: '48px',
               borderRadius: '12px',
-              backgroundColor: '#407E3C',
+              backgroundColor: brandColor.primary,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -114,7 +114,7 @@ export default function OGImage() {
             }}
           >
             <span style={{ color: '#ffffff' }}>Vehicle Rental</span>
-            <span style={{ color: '#407E3C' }}>in {brand.city}.</span>
+            <span style={{ color: brandColor.primary }}>in {brand.city}.</span>
           </div>
 
           <p
@@ -144,8 +144,8 @@ export default function OGImage() {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                backgroundColor: '#1C2B1B',
-                border: '1px solid #2D4A2C',
+                backgroundColor: '#1A2740',
+                border: '1px solid #26324B',
                 borderRadius: '999px',
                 padding: '8px 18px',
               }}
@@ -155,7 +155,7 @@ export default function OGImage() {
                   width: '7px',
                   height: '7px',
                   borderRadius: '50%',
-                  backgroundColor: '#407E3C',
+                  backgroundColor: brandColor.primary,
                 }}
               />
               <span style={{ fontSize: '18px', color: '#D1FAE5', fontWeight: 500 }}>

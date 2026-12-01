@@ -23,7 +23,7 @@ const Schema = z.object({
 })
 type FormData = z.infer<typeof Schema>
 
-const inputCls = 'w-full border border-[#E5E7EB] dark:border-gray-600 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-gray-800 text-text dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-[#407E3C] focus:border-transparent transition-colors'
+const inputCls = 'w-full border border-[#E5E7EB] dark:border-gray-600 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-gray-800 text-text dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent transition-colors'
 const labelCls = 'block text-sm font-medium text-text dark:text-gray-200 mb-1.5'
 
 export default function NewVehiclePage() {
@@ -73,7 +73,7 @@ export default function NewVehiclePage() {
 
       <form onSubmit={handleSubmit(onSubmit)} className="bg-white dark:bg-gray-900 border border-[#E5E7EB] dark:border-gray-700 rounded-xl p-6 space-y-5 shadow-xs">
         <div>
-          <p className="text-[10px] font-bold text-[#9CA3AF] dark:text-gray-500 uppercase tracking-widest mb-4">Basic Info</p>
+          <p className="text-[10px] font-bold text-[#9CA3AF] dark:text-gray-500 mb-4">Basic Info</p>
           <div className="grid grid-cols-2 gap-4">
             {(['make', 'model', 'color'] as const).map((name) => (
               <div key={name}>
@@ -96,7 +96,7 @@ export default function NewVehiclePage() {
         </div>
 
         <div className="border-t border-[#F3F4F6] dark:border-gray-800 pt-5">
-          <p className="text-[10px] font-bold text-[#9CA3AF] dark:text-gray-500 uppercase tracking-widest mb-4">Specs</p>
+          <p className="text-[10px] font-bold text-[#9CA3AF] dark:text-gray-500 mb-4">Specs</p>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className={labelCls}>Fuel type</label>
@@ -126,7 +126,7 @@ export default function NewVehiclePage() {
         </div>
 
         <div className="border-t border-[#F3F4F6] dark:border-gray-800 pt-5">
-          <p className="text-[10px] font-bold text-[#9CA3AF] dark:text-gray-500 uppercase tracking-widest mb-4">Assignment</p>
+          <p className="text-[10px] font-bold text-[#9CA3AF] dark:text-gray-500 mb-4">Assignment</p>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className={labelCls}>Category</label>
@@ -162,7 +162,7 @@ export default function NewVehiclePage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-[#407E3C] hover:bg-primary-hover text-white font-semibold py-2.5 rounded-lg text-sm transition-colors disabled:opacity-50 shadow-xs"
+          className="w-full bg-primary hover:bg-primary-hover text-white font-semibold py-2.5 rounded-lg text-sm transition-colors disabled:opacity-50 shadow-xs"
         >
           {isSubmitting ? 'Creating…' : 'Create vehicle'}
         </button>

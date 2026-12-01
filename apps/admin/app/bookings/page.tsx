@@ -100,8 +100,8 @@ function BookingsContent() {
             onClick={() => setStatus(s)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-colors ${
               status === s
-                ? 'bg-[#407E3C] text-white shadow-xs'
-                : 'bg-white dark:bg-gray-900 border border-[#E5E7EB] dark:border-gray-700 text-text-muted dark:text-gray-400 hover:border-[#407E3C] hover:text-[#407E3C] dark:hover:text-[#5a9e56]'
+                ? 'bg-primary text-white shadow-xs'
+                : 'bg-white dark:bg-gray-900 border border-[#E5E7EB] dark:border-gray-700 text-text-muted dark:text-gray-400 hover:border-primary hover:text-primary dark:hover:text-primary-light'
             }`}
           >
             {s}
@@ -116,7 +116,7 @@ function BookingsContent() {
             placeholder="Search ref or email…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-8 pr-3 py-1.5 border border-[#E5E7EB] dark:border-gray-700 rounded-lg text-sm bg-white dark:bg-gray-900 text-text dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-[#407E3C] w-52 transition-colors"
+            className="pl-8 pr-3 py-1.5 border border-[#E5E7EB] dark:border-gray-700 rounded-lg text-sm bg-white dark:bg-gray-900 text-text dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-primary w-52 transition-colors"
           />
         </div>
       </div>
@@ -126,7 +126,7 @@ function BookingsContent() {
           <thead>
             <tr className="border-b border-[#E5E7EB] dark:border-gray-700 bg-[#F9FAFB] dark:bg-gray-800/50">
               {['Ref', 'Vehicle', 'Driver', 'Pick-up', 'Status', 'Total'].map((h) => (
-                <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-[#9CA3AF] dark:text-gray-500 uppercase tracking-wider">{h}</th>
+                <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-[#9CA3AF] dark:text-gray-500">{h}</th>
               ))}
             </tr>
           </thead>
@@ -154,7 +154,7 @@ function BookingsContent() {
                   className="border-b border-[#F3F4F6] dark:border-gray-800 hover:bg-[#F9FAFB] dark:hover:bg-gray-800/40 cursor-pointer transition-colors last:border-0"
                   onClick={() => router.push(`/bookings/${b.id}`)}
                 >
-                  <td className="px-4 py-3 font-mono text-xs font-bold text-[#407E3C]">{b.booking_ref}</td>
+                  <td className="px-4 py-3 font-mono text-xs font-bold text-primary">{b.booking_ref}</td>
                   <td className="px-4 py-3 text-text dark:text-gray-200">{v ? `${v.make} ${v.model}` : '—'}</td>
                   <td className="px-4 py-3 text-text-muted dark:text-gray-400">{b.driver_first_name} {b.driver_last_name}</td>
                   <td className="px-4 py-3 text-text-muted dark:text-gray-400 whitespace-nowrap text-xs">{new Date(b.pickup_datetime).toLocaleDateString('en-DE')}</td>

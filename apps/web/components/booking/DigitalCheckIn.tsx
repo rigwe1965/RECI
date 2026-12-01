@@ -40,8 +40,8 @@ export default function DigitalCheckIn({ bookingRef, driverName, licenceVerified
         className="w-full flex items-center justify-between px-5 py-4 hover:bg-[#F9FAFB] dark:hover:bg-gray-800/50 transition-colors"
       >
         <div className="flex items-center gap-3">
-          <span className="w-9 h-9 bg-[#F0FDF4] dark:bg-green-900/30 border border-[#BBF7D0] dark:border-green-800 rounded-lg flex items-center justify-center">
-            <svg className="w-4 h-4 text-[#407E3C]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+          <span className="w-9 h-9 bg-primary/8 dark:bg-primary/20 border border-primary/25 dark:border-primary/40 rounded-lg flex items-center justify-center">
+            <svg className="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
               <rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>
             </svg>
           </span>
@@ -52,7 +52,7 @@ export default function DigitalCheckIn({ bookingRef, driverName, licenceVerified
         </div>
         <div className="flex items-center gap-2">
           {allReady && (
-            <span className="text-xs font-semibold text-[#407E3C] bg-[#F0FDF4] border border-[#BBF7D0] px-2 py-0.5 rounded-full">
+            <span className="text-xs font-semibold text-primary bg-primary/8 border border-primary/25 px-2 py-0.5 rounded-full">
               Ready ✓
             </span>
           )}
@@ -67,7 +67,7 @@ export default function DigitalCheckIn({ bookingRef, driverName, licenceVerified
           <div className="flex flex-col sm:flex-row gap-6">
             {/* Left: checklist */}
             <div className="flex-1">
-              <p className="text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider mb-3">
+              <p className="text-xs font-semibold text-text-muted dark:text-gray-400 mb-3">
                 Pre-arrival checklist
               </p>
               <ul className="space-y-2.5">
@@ -78,8 +78,8 @@ export default function DigitalCheckIn({ bookingRef, driverName, licenceVerified
                       <label className={`flex items-center gap-3 ${item.auto ? 'cursor-default' : 'cursor-pointer group'}`}>
                         <span className={`shrink-0 w-5 h-5 rounded-full border flex items-center justify-center transition-colors ${
                           done
-                            ? 'bg-[#407E3C] border-[#407E3C]'
-                            : 'border-[#D1D5DB] dark:border-gray-600 group-hover:border-[#407E3C]'
+                            ? 'bg-primary border-primary'
+                            : 'border-[#D1D5DB] dark:border-gray-600 group-hover:border-primary'
                         }`}>
                           {done && (
                             <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
@@ -88,7 +88,7 @@ export default function DigitalCheckIn({ bookingRef, driverName, licenceVerified
                           )}
                         </span>
                         <span
-                          className={`text-sm transition-colors ${done ? 'text-[#407E3C] line-through' : 'text-text dark:text-gray-200'}`}
+                          className={`text-sm transition-colors ${done ? 'text-primary line-through' : 'text-text dark:text-gray-200'}`}
                           onClick={() => toggle(item.id)}
                         >
                           {item.label}
@@ -99,8 +99,8 @@ export default function DigitalCheckIn({ bookingRef, driverName, licenceVerified
                 })}
               </ul>
 
-              <div className="mt-4 p-3 bg-[#F0FDF4] dark:bg-green-900/20 border border-[#BBF7D0] dark:border-green-800 rounded-lg">
-                <p className="text-xs text-[#407E3C] font-medium">
+              <div className="mt-4 p-3 bg-primary/8 dark:bg-primary/15 border border-primary/25 dark:border-primary/40 rounded-lg">
+                <p className="text-xs text-primary font-medium">
                   Hi {driverName.split(' ')[0]} — show the QR code to our team at pickup and go straight to your vehicle. No paperwork queue.
                 </p>
               </div>
@@ -108,7 +108,7 @@ export default function DigitalCheckIn({ bookingRef, driverName, licenceVerified
 
             {/* Right: QR code */}
             <div className="flex flex-col items-center gap-2 shrink-0">
-              <div className="p-2 bg-[#F0FDF4] dark:bg-gray-800 border border-[#BBF7D0] dark:border-gray-700 rounded-xl">
+              <div className="p-2 bg-primary/8 dark:bg-gray-800 border border-primary/25 dark:border-gray-700 rounded-xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={qrUrl}
@@ -122,10 +122,10 @@ export default function DigitalCheckIn({ bookingRef, driverName, licenceVerified
                   }}
                 />
               </div>
-              <p className="text-xs font-mono font-semibold text-[#407E3C] tracking-wider">{bookingRef}</p>
+              <p className="text-xs font-mono font-semibold text-primary tracking-wider">{bookingRef}</p>
               <button
                 onClick={() => window.print()}
-                className="text-xs text-[#9CA3AF] hover:text-[#407E3C] transition-colors"
+                className="text-xs text-[#9CA3AF] hover:text-primary transition-colors"
               >
                 Print / Save as PDF
               </button>

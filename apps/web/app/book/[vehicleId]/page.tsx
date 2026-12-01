@@ -130,7 +130,7 @@ export default function BookStep1Page(props: { params: Promise<{ vehicleId: stri
               </div>
               <div className="flex items-start justify-between">
                 <div>
-                  {vehicle.category && <p className="text-xs font-medium text-primary uppercase tracking-wide">{vehicle.category.name}</p>}
+                  {vehicle.category && <p className="text-xs font-medium text-primary">{vehicle.category.name}</p>}
                   <h2 className="text-xl font-bold text-text dark:text-gray-100">{vehicle.make} {vehicle.model} <span className="text-text-muted dark:text-gray-400 font-normal text-base">({vehicle.year})</span></h2>
                 </div>
                 {vehicle.daily_rate && (
@@ -188,7 +188,7 @@ export default function BookStep1Page(props: { params: Promise<{ vehicleId: stri
                   <label className="block text-sm font-medium text-text dark:text-gray-200 mb-1">
                     Return Location
                     {isOneWay && (
-                      <span className="ml-2 text-xs font-normal text-[#407E3C] bg-[#F0FDF4] border border-[#BBF7D0] px-2 py-0.5 rounded-full">
+                      <span className="ml-2 text-xs font-normal text-primary bg-primary/8 border border-primary/25 px-2 py-0.5 rounded-full">
                         One-way rental
                       </span>
                     )}

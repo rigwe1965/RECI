@@ -147,7 +147,7 @@ export default function InspectPickupPage() {
                 {ANGLES.map((a) => (
                   <span
                     key={a}
-                    className={`w-2 h-2 rounded-full ${previews[a] ? 'bg-[#407E3C]' : 'bg-[#E5E7EB] dark:bg-gray-600'}`}
+                    className={`w-2 h-2 rounded-full ${previews[a] ? 'bg-primary' : 'bg-[#E5E7EB] dark:bg-gray-600'}`}
                   />
                 ))}
               </div>

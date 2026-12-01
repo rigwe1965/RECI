@@ -1,5 +1,5 @@
 const SIGNAL_COLOR = {
-  normal: { label: 'text-[#407E3C]', bg: 'bg-[#407E3C]' },
+  normal: { label: 'text-success', bg: 'bg-success' },   // a status colour: green whatever the brand colour is
   high: { label: 'text-orange-600 dark:text-orange-400', bg: 'bg-orange-500' },
   peak: { label: 'text-red-600 dark:text-red-400', bg: 'bg-red-500' },
 }

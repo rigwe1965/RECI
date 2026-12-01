@@ -103,7 +103,7 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-xl font-semibold text-text dark:text-gray-100 mb-3">11. Contact</h2>
-            <p>{brand.legalName} · {brand.city}, {brand.country} · <a href={`mailto:${brand.legalEmail}`} className="text-[#407E3C] hover:underline">{brand.legalEmail}</a></p>
+            <p>{brand.legalName} · {brand.city}, {brand.country} · <a href={`mailto:${brand.legalEmail}`} className="text-primary hover:underline">{brand.legalEmail}</a></p>
           </section>
 
         </div>

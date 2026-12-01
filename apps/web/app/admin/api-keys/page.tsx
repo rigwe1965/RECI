@@ -91,8 +91,8 @@ export default function ApiKeysPage() {
 
       {/* Generated key — shown once */}
       {generatedKey && (
-        <div className="mb-8 p-4 bg-[#F0FDF4] dark:bg-green-900/20 border border-[#BBF7D0] dark:border-green-800 rounded-card">
-          <p className="text-sm font-semibold text-[#407E3C] mb-2">
+        <div className="mb-8 p-4 bg-primary/8 dark:bg-primary/15 border border-primary/25 dark:border-primary/40 rounded-card">
+          <p className="text-sm font-semibold text-primary mb-2">
             ✓ Key generated — copy it now. It will not be shown again.
           </p>
           <div className="flex items-center gap-3">
@@ -101,7 +101,7 @@ export default function ApiKeysPage() {
             </code>
             <button
               onClick={() => navigator.clipboard.writeText(generatedKey)}
-              className="shrink-0 px-3 py-2 text-sm border border-[#407E3C] text-[#407E3C] rounded-md hover:bg-[#F0FDF4] dark:hover:bg-green-900/20 transition-colors"
+              className="shrink-0 px-3 py-2 text-sm border border-primary text-primary rounded-md hover:bg-primary/8 dark:hover:bg-primary/15 transition-colors"
             >
               Copy
             </button>
@@ -126,10 +126,10 @@ export default function ApiKeysPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-[#E5E7EB] dark:border-gray-700">
-                  <th className="text-left py-2 px-3 text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider">Owner</th>
-                  <th className="text-left py-2 px-3 text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider">Created</th>
-                  <th className="text-left py-2 px-3 text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider">Req Today</th>
-                  <th className="text-left py-2 px-3 text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider">Status</th>
+                  <th className="text-left py-2 px-3 text-xs font-semibold text-text-muted dark:text-gray-400">Owner</th>
+                  <th className="text-left py-2 px-3 text-xs font-semibold text-text-muted dark:text-gray-400">Created</th>
+                  <th className="text-left py-2 px-3 text-xs font-semibold text-text-muted dark:text-gray-400">Req Today</th>
+                  <th className="text-left py-2 px-3 text-xs font-semibold text-text-muted dark:text-gray-400">Status</th>
                   <th className="py-2 px-3" />
                 </tr>
               </thead>
@@ -149,7 +149,7 @@ export default function ApiKeysPage() {
                           Revoked
                         </span>
                       ) : (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[#F0FDF4] text-[#407E3C] border border-[#BBF7D0]">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-primary/8 text-primary border border-primary/25">
                           Active
                         </span>
                       )}

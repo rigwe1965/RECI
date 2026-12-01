@@ -57,8 +57,8 @@ export default function CategoryFilter() {
           className={`
             flex items-center gap-1.5 whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all border
             ${active === slug
-              ? 'bg-[#407E3C] text-white border-[#407E3C] shadow-xs'
-              : 'bg-white dark:bg-gray-800 text-[#374151] dark:text-gray-300 border-[#E5E7EB] dark:border-gray-600 hover:border-[#407E3C] hover:text-[#407E3C] dark:hover:text-[#407E3C] dark:hover:border-[#407E3C]'
+              ? 'bg-primary text-white border-primary shadow-xs'
+              : 'bg-white dark:bg-gray-800 text-[#374151] dark:text-gray-300 border-[#E5E7EB] dark:border-gray-600 hover:border-primary hover:text-primary dark:hover:text-primary dark:hover:border-primary'
             }
           `}
         >

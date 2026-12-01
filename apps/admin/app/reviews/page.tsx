@@ -105,7 +105,7 @@ function LicenceCard({ item, onAction }: { item: LicenceReview; onAction: () => 
 
   if (done) return null
 
-  const inputCls = 'w-full border border-[#E5E7EB] rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#407E3C]'
+  const inputCls = 'w-full border border-[#E5E7EB] rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary'
 
   return (
     <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 space-y-4">
@@ -126,15 +126,15 @@ function LicenceCard({ item, onAction }: { item: LicenceReview; onAction: () => 
       {/* AI extracted fields — editable */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
-          <label htmlFor={`name-${item.id}`} className="block text-xs font-semibold text-text-muted uppercase tracking-wide mb-1">Name</label>
+          <label htmlFor={`name-${item.id}`} className="block text-xs font-semibold text-text-muted mb-1">Name</label>
           <input id={`name-${item.id}`} className={inputCls} value={name} onChange={e => setName(e.target.value)} placeholder="Full name" />
         </div>
         <div>
-          <label htmlFor={`licence-${item.id}`} className="block text-xs font-semibold text-text-muted uppercase tracking-wide mb-1">Licence No.</label>
+          <label htmlFor={`licence-${item.id}`} className="block text-xs font-semibold text-text-muted mb-1">Licence No.</label>
           <input id={`licence-${item.id}`} className={inputCls} value={licenceNumber} onChange={e => setLicenceNumber(e.target.value)} placeholder="Licence number" />
         </div>
         <div>
-          <label htmlFor={`expiry-${item.id}`} className="block text-xs font-semibold text-text-muted uppercase tracking-wide mb-1">Expiry</label>
+          <label htmlFor={`expiry-${item.id}`} className="block text-xs font-semibold text-text-muted mb-1">Expiry</label>
           <input id={`expiry-${item.id}`} type="date" className={inputCls} value={expiry} onChange={e => setExpiry(e.target.value)} />
         </div>
       </div>
@@ -154,7 +154,7 @@ function LicenceCard({ item, onAction }: { item: LicenceReview; onAction: () => 
 
       {/* Staff note */}
       <div>
-        <label htmlFor={`note-${item.id}`} className="block text-xs font-semibold text-text-muted uppercase tracking-wide mb-1">Staff Note (optional)</label>
+        <label htmlFor={`note-${item.id}`} className="block text-xs font-semibold text-text-muted mb-1">Staff Note (optional)</label>
         <input id={`note-${item.id}`} className={inputCls} value={note} onChange={e => setNote(e.target.value)} placeholder="Reason for rejection or correction note" />
       </div>
 
@@ -167,7 +167,7 @@ function LicenceCard({ item, onAction }: { item: LicenceReview; onAction: () => 
         <button
           onClick={() => act('approve')}
           disabled={loading}
-          className="flex-1 bg-[#407E3C] hover:bg-primary-hover disabled:opacity-50 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+          className="flex-1 bg-primary hover:bg-primary-hover disabled:opacity-50 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
         >
           {loading ? 'Saving…' : '✓ Verify & Approve'}
         </button>
@@ -271,10 +271,10 @@ function DamageCard({ item, onAction }: { item: DamageReview; onAction: () => vo
 
       {/* Staff note */}
       <div>
-        <label htmlFor={`damage-note-${item.id}`} className="block text-xs font-semibold text-text-muted uppercase tracking-wide mb-1">Staff Note (optional)</label>
+        <label htmlFor={`damage-note-${item.id}`} className="block text-xs font-semibold text-text-muted mb-1">Staff Note (optional)</label>
         <input
           id={`damage-note-${item.id}`}
-          className="w-full border border-[#E5E7EB] rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#407E3C]"
+          className="w-full border border-[#E5E7EB] rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary"
           value={note}
           onChange={e => setNote(e.target.value)}
           placeholder="Add context for the booking record"
@@ -304,7 +304,7 @@ function DamageCard({ item, onAction }: { item: DamageReview; onAction: () => vo
         <button
           onClick={() => act('dismiss')}
           disabled={loading}
-          className="px-4 py-2 bg-[#407E3C] hover:bg-primary-hover disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition-colors"
+          className="px-4 py-2 bg-primary hover:bg-primary-hover disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition-colors"
         >
           No Damage
         </button>
@@ -341,7 +341,7 @@ export default function ReviewsPage() {
   const tabCls = (t: typeof tab) =>
     `px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${
       tab === t
-        ? 'bg-[#407E3C] text-white'
+        ? 'bg-primary text-white'
         : 'text-text-muted hover:bg-[#F3F4F6]'
     }`
 

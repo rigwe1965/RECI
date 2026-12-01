@@ -90,7 +90,7 @@ export default function AdminNav({ userEmail, userRole, onClose }: { userEmail: 
     : 'AD'
 
   return (
-    <aside className="w-60 shrink-0 bg-[#1A2E18] min-h-screen flex flex-col">
+    <aside className="w-60 shrink-0 bg-[#0F1B2D] min-h-screen flex flex-col">
       {/* Brand */}
       <div className="h-12 flex items-center px-5 border-b border-white/10">
         {onClose && (
@@ -101,7 +101,7 @@ export default function AdminNav({ userEmail, userRole, onClose }: { userEmail: 
           </button>
         )}
         <div className="flex items-center gap-3">
-          <div className="w-7 h-7 bg-[#407E3C] rounded-lg flex items-center justify-center shadow-xs shrink-0">
+          <div className="w-7 h-7 bg-primary rounded-lg flex items-center justify-center shadow-xs shrink-0">
             <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
             </svg>
@@ -115,7 +115,7 @@ export default function AdminNav({ userEmail, userRole, onClose }: { userEmail: 
 
       {/* Nav */}
       <nav className="flex-1 py-4 px-3 space-y-0.5">
-        <p className="text-white/25 text-[9px] font-bold uppercase tracking-widest px-3 mb-2.5">Navigation</p>
+        <p className="text-white/25 text-[9px] font-bold px-3 mb-2.5">Navigation</p>
         {NAV_ITEMS.map((item) => {
           const active = pathname === item.href || pathname.startsWith(item.href + '/')
           return (
@@ -124,7 +124,7 @@ export default function AdminNav({ userEmail, userRole, onClose }: { userEmail: 
               href={item.href}
               className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
                 active
-                  ? 'bg-[#407E3C] text-white shadow-xs'
+                  ? 'bg-primary text-white shadow-xs'
                   : 'text-white/55 hover:bg-white/8 hover:text-white'
               }`}
             >
@@ -136,12 +136,12 @@ export default function AdminNav({ userEmail, userRole, onClose }: { userEmail: 
           )
         })}
         {/* AI Reviews + Integrations — visible to all staff */}
-        <p className="text-white/25 text-[9px] font-bold uppercase tracking-widest px-3 pt-3 mb-2.5">AI Verification</p>
+        <p className="text-white/25 text-[9px] font-bold px-3 pt-3 mb-2.5">AI Verification</p>
         <Link
           href="/reviews"
           className={`flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-all ${
             pathname === '/reviews' || pathname.startsWith('/reviews/')
-              ? 'bg-[#407E3C] text-white shadow-xs'
+              ? 'bg-primary text-white shadow-xs'
               : 'text-white/55 hover:bg-white/8 hover:text-white'
           }`}
         >
@@ -162,7 +162,7 @@ export default function AdminNav({ userEmail, userRole, onClose }: { userEmail: 
           href="/integrations"
           className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
             pathname === '/integrations' || pathname.startsWith('/integrations/')
-              ? 'bg-[#407E3C] text-white shadow-xs'
+              ? 'bg-primary text-white shadow-xs'
               : 'text-white/55 hover:bg-white/8 hover:text-white'
           }`}
         >
@@ -174,7 +174,7 @@ export default function AdminNav({ userEmail, userRole, onClose }: { userEmail: 
 
         {userRole === 'admin' && (
           <>
-            <p className="text-white/25 text-[9px] font-bold uppercase tracking-widest px-3 pt-3 mb-2.5">Admin</p>
+            <p className="text-white/25 text-[9px] font-bold px-3 pt-3 mb-2.5">Admin</p>
             {ADMIN_ONLY_ITEMS.map((item) => {
               const active = pathname === item.href || pathname.startsWith(item.href + '/')
               return (
@@ -183,7 +183,7 @@ export default function AdminNav({ userEmail, userRole, onClose }: { userEmail: 
                   href={item.href}
                   className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
                     active
-                      ? 'bg-[#407E3C] text-white shadow-xs'
+                      ? 'bg-primary text-white shadow-xs'
                       : 'text-white/55 hover:bg-white/8 hover:text-white'
                   }`}
                 >
@@ -201,7 +201,7 @@ export default function AdminNav({ userEmail, userRole, onClose }: { userEmail: 
       {/* User */}
       <div className="p-3 border-t border-white/10">
         <div className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg">
-          <div className="w-7 h-7 rounded-full bg-[#407E3C] flex items-center justify-center text-white text-[10px] font-bold shrink-0">
+          <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-white text-[10px] font-bold shrink-0">
             {initials}
           </div>
           <div className="flex-1 min-w-0">
@@ -210,7 +210,7 @@ export default function AdminNav({ userEmail, userRole, onClose }: { userEmail: 
               {userRole && (
                 <span className={`shrink-0 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded leading-none ${
                   userRole === 'admin'
-                    ? 'bg-[#407E3C]/40 text-[#5a9e56]'
+                    ? 'bg-primary/40 text-primary-light'
                     : 'bg-white/10 text-white/50'
                 }`}>
                   {userRole}

@@ -22,7 +22,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-xl font-semibold text-text dark:text-gray-100 mb-3">1. Controller</h2>
-            <p>{brand.legalName}, {brand.city}, {brand.country} (<strong>we / us / our</strong>) is the data controller for personal data processed through this website and mobile app. Contact: <a href={`mailto:${brand.privacyEmail}`} className="text-[#407E3C] hover:underline">{brand.privacyEmail}</a></p>
+            <p>{brand.legalName}, {brand.city}, {brand.country} (<strong>we / us / our</strong>) is the data controller for personal data processed through this website and mobile app. Contact: <a href={`mailto:${brand.privacyEmail}`} className="text-primary hover:underline">{brand.privacyEmail}</a></p>
           </section>
 
           <section>
@@ -91,7 +91,7 @@ export default function PrivacyPage() {
               <li><strong>Objection</strong> — object to processing based on legitimate interest</li>
               <li><strong>Withdraw consent</strong> — for any processing based on consent</li>
             </ul>
-            <p className="mt-3">Exercise rights: <a href={`mailto:${brand.privacyEmail}`} className="text-[#407E3C] hover:underline">{brand.privacyEmail}</a> or via your <Link href="/account/profile" className="text-[#407E3C] hover:underline">Account Settings</Link>.</p>
+            <p className="mt-3">Exercise rights: <a href={`mailto:${brand.privacyEmail}`} className="text-primary hover:underline">{brand.privacyEmail}</a> or via your <Link href="/account/profile" className="text-primary hover:underline">Account Settings</Link>.</p>
             <p className="mt-2">You may also lodge a complaint with the Berlin data protection authority: <strong>Berliner Beauftragte für Datenschutz und Informationsfreiheit</strong>.</p>
           </section>
 

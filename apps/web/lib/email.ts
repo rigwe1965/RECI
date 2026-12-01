@@ -1,4 +1,4 @@
-import { brand, formatEUR } from '@reci/utils'
+import { brand, formatEUR, brandColor } from '@reci/utils'
 import { Resend } from 'resend'
 import { createAdminClient } from '@/lib/supabase/admin-server'
 
@@ -71,7 +71,7 @@ function buildHtml(data: BookingEmailData): string {
 
         <!-- Header -->
         <tr>
-          <td style="background:#407E3C;border-radius:8px 8px 0 0;padding:24px 32px;">
+          <td style="background:${brandColor.primary};border-radius:8px 8px 0 0;padding:24px 32px;">
             <p style="margin:0;font-size:22px;font-weight:700;color:#FFFFFF;letter-spacing:-0.5px;">${brand.name}</p>
             <p style="margin:4px 0 0;font-size:13px;color:rgba(255,255,255,0.75);">Booking Confirmed</p>
           </td>
@@ -88,7 +88,7 @@ function buildHtml(data: BookingEmailData): string {
 
             <!-- Booking Ref -->
             <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:6px;padding:16px;margin-bottom:24px;text-align:center;">
-              <p style="margin:0 0 4px;font-size:12px;font-weight:600;color:#407E3C;text-transform:uppercase;letter-spacing:0.5px;">Booking Reference</p>
+              <p style="margin:0 0 4px;font-size:12px;font-weight:600;color:${brandColor.primary};text-transform:uppercase;letter-spacing:0.5px;">Booking Reference</p>
               <p style="margin:0;font-size:24px;font-weight:700;color:#1A1A1A;font-family:monospace;">${escapeHtml(data.booking_ref)}</p>
             </div>
 
@@ -129,13 +129,13 @@ function buildHtml(data: BookingEmailData): string {
               <table width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td style="font-size:15px;font-weight:700;color:#1A1A1A;">Total Charged</td>
-                  <td style="font-size:18px;font-weight:700;color:#407E3C;text-align:right;">${formatEUR(data.total_price)}</td>
+                  <td style="font-size:18px;font-weight:700;color:${brandColor.primary};text-align:right;">${formatEUR(data.total_price)}</td>
                 </tr>
               </table>
             </div>
 
             <!-- Next steps -->
-            <div style="border-left:3px solid #407E3C;padding-left:16px;margin-bottom:24px;">
+            <div style="border-left:3px solid ${brandColor.primary};padding-left:16px;margin-bottom:24px;">
               <p style="margin:0 0 8px;font-size:14px;font-weight:600;color:#1A1A1A;">What happens next</p>
               <ul style="margin:0;padding:0 0 0 16px;font-size:13px;color:#6B7280;line-height:1.8;">
                 <li>Your vehicle will be ready at ${brand.hqName} at the pick-up time.</li>
@@ -300,7 +300,7 @@ export async function sendCorporateInvoice(bookingId: string): Promise<void> {
 <body style="margin:0;padding:0;background:#F9FAFB;font-family:Arial,sans-serif;">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#F9FAFB;padding:32px 16px;"><tr><td>
 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;">
-  <tr><td style="background:#407E3C;border-radius:8px 8px 0 0;padding:24px 32px;">
+  <tr><td style="background:${brandColor.primary};border-radius:8px 8px 0 0;padding:24px 32px;">
     <p style="margin:0;font-size:22px;font-weight:700;color:#fff;">${brand.name}</p>
     <p style="margin:4px 0 0;font-size:13px;color:rgba(255,255,255,0.75);">Corporate Invoice</p>
   </td></tr>
@@ -340,8 +340,8 @@ export async function sendCorporateInvoice(bookingId: string): Promise<void> {
       </tr>
       ${extrasRows}
       ${corporate.discount_pct > 0 ? `<tr>
-        <td style="padding:6px 0;font-size:13px;color:#407E3C;">Corporate discount (${escapeHtml(corporate.discount_pct)}%)</td>
-        <td style="padding:6px 0;font-size:13px;color:#407E3C;text-align:right;">−${formatEUR(Number(booking.base_price) * corporate.discount_pct / 100)}</td>
+        <td style="padding:6px 0;font-size:13px;color:${brandColor.primary};">Corporate discount (${escapeHtml(corporate.discount_pct)}%)</td>
+        <td style="padding:6px 0;font-size:13px;color:${brandColor.primary};text-align:right;">−${formatEUR(Number(booking.base_price) * corporate.discount_pct / 100)}</td>
       </tr>` : ''}
     </table>
 
@@ -356,7 +356,7 @@ export async function sendCorporateInvoice(bookingId: string): Promise<void> {
       </tr>
       <tr>
         <td style="padding:8px 0 4px;font-size:15px;font-weight:700;color:#1A1A1A;border-top:2px solid #1A1A1A;">Total (incl. VAT)</td>
-        <td style="padding:8px 0 4px;font-size:15px;font-weight:700;color:#407E3C;text-align:right;border-top:2px solid #1A1A1A;">${formatEUR(Number(booking.total_price))}</td>
+        <td style="padding:8px 0 4px;font-size:15px;font-weight:700;color:${brandColor.primary};text-align:right;border-top:2px solid #1A1A1A;">${formatEUR(Number(booking.total_price))}</td>
       </tr>
     </table>
 

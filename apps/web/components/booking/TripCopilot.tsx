@@ -63,10 +63,10 @@ export default function TripCopilot({
     return (
       <button
         onClick={expand}
-        className="w-full flex items-center justify-between px-4 py-3 bg-white dark:bg-gray-900 border border-[#E5E7EB] dark:border-gray-700 rounded-card hover:border-primary/40 hover:bg-[#F0FDF4] transition-colors text-left"
+        className="w-full flex items-center justify-between px-4 py-3 bg-white dark:bg-gray-900 border border-[#E5E7EB] dark:border-gray-700 rounded-card hover:border-primary/40 hover:bg-primary/8 transition-colors text-left"
       >
         <div className="flex items-center gap-2">
-          <svg className="w-4 h-4 text-[#407E3C] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+          <svg className="w-4 h-4 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 12h18M3 6h18M3 18h18"/>
           </svg>
           <div>
@@ -121,7 +121,7 @@ export default function TripCopilot({
         className="w-full flex items-center justify-between px-4 py-3 hover:bg-[#F9FAFB] transition-colors"
       >
         <div className="flex items-center gap-2">
-          <svg className="w-4 h-4 text-[#407E3C] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+          <svg className="w-4 h-4 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 12h18M3 6h18M3 18h18"/>
           </svg>
           <p className="text-sm font-semibold text-text dark:text-gray-100">Your Trip Plan</p>
@@ -134,7 +134,7 @@ export default function TripCopilot({
       <div className="px-4 pb-4 space-y-4 border-t border-[#E5E7EB] dark:border-gray-700">
         {/* Route summary */}
         <div className="pt-3">
-          <p className="text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider mb-1">Route</p>
+          <p className="text-xs font-semibold text-text-muted dark:text-gray-400 mb-1">Route</p>
           <p className="text-sm text-text dark:text-gray-200">{data.route_summary}</p>
         </div>
 
@@ -143,7 +143,7 @@ export default function TripCopilot({
           <div className="flex items-center gap-2">
             <svg className="w-4 h-4 text-text-muted shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M3 22V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M14 10h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0 2-2V8l-3-3"/><path d="M3 22h13"/><rect x="5" y="10" width="6" height="4"/></svg>
             <div>
-              <p className="text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider">Est. Fuel Cost</p>
+              <p className="text-xs font-semibold text-text-muted dark:text-gray-400">Est. Fuel Cost</p>
               <p className="text-sm font-semibold text-text dark:text-gray-100">
                 ~€{data.estimated_fuel_cost_eur.toFixed(0)}
                 <span className="text-xs font-normal text-text-muted ml-1">(estimate)</span>
@@ -163,7 +163,7 @@ export default function TripCopilot({
         {data.eco_rating && (
           <div className={`flex items-start gap-3 p-3 rounded-md border ${
             data.eco_rating === 'green'
-              ? 'bg-[#F0FDF4] border-[#BBF7D0] dark:bg-green-900/20 dark:border-green-800'
+              ? 'bg-primary/8 border-primary/25 dark:bg-primary/15 dark:border-primary/40'
               : data.eco_rating === 'moderate'
               ? 'bg-amber-50 border-amber-100 dark:bg-amber-900/20 dark:border-amber-800'
               : 'bg-orange-50 border-orange-100 dark:bg-orange-900/20 dark:border-orange-800'
@@ -174,8 +174,8 @@ export default function TripCopilot({
             </svg>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-0.5">
-                <span className={`text-xs font-semibold uppercase tracking-wide ${
-                  data.eco_rating === 'green' ? 'text-[#407E3C]' : data.eco_rating === 'moderate' ? 'text-amber-700 dark:text-amber-400' : 'text-orange-700 dark:text-orange-400'
+                <span className={`text-xs font-semibold ${
+                  data.eco_rating === 'green' ? 'text-primary' : data.eco_rating === 'moderate' ? 'text-amber-700 dark:text-amber-400' : 'text-orange-700 dark:text-orange-400'
                 }`}>
                   {data.eco_rating === 'green' ? 'Low Emissions' : data.eco_rating === 'moderate' ? 'Moderate Emissions' : 'Higher Emissions'}
                 </span>
@@ -185,7 +185,7 @@ export default function TripCopilot({
               </div>
               {data.eco_tip && (
                 <p className={`text-xs ${
-                  data.eco_rating === 'green' ? 'text-[#407E3C]' : data.eco_rating === 'moderate' ? 'text-amber-700 dark:text-amber-400' : 'text-orange-700 dark:text-orange-400'
+                  data.eco_rating === 'green' ? 'text-primary' : data.eco_rating === 'moderate' ? 'text-amber-700 dark:text-amber-400' : 'text-orange-700 dark:text-orange-400'
                 }`}>{data.eco_tip}</p>
               )}
             </div>
@@ -195,11 +195,11 @@ export default function TripCopilot({
         {/* Top stops */}
         {data.top_stops.length > 0 && (
           <div>
-            <p className="text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider mb-2">Recommended Stops</p>
+            <p className="text-xs font-semibold text-text-muted dark:text-gray-400 mb-2">Recommended Stops</p>
             <div className="space-y-2">
               {data.top_stops.map((stop, i) => (
                 <div key={i} className="flex gap-3">
-                  <span className="shrink-0 w-5 h-5 rounded-full bg-[#F0FDF4] border border-[#BBF7D0] text-[#407E3C] text-xs font-bold flex items-center justify-center">
+                  <span className="shrink-0 w-5 h-5 rounded-full bg-primary/8 border border-primary/25 text-primary text-xs font-bold flex items-center justify-center">
                     {i + 1}
                   </span>
                   <div>
@@ -214,7 +214,7 @@ export default function TripCopilot({
 
         {/* Parking */}
         <div>
-          <p className="text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider mb-1">Parking Tips</p>
+          <p className="text-xs font-semibold text-text-muted dark:text-gray-400 mb-1">Parking Tips</p>
           <p className="text-sm text-text-muted dark:text-gray-400">{data.parking_tips}</p>
         </div>
       </div>

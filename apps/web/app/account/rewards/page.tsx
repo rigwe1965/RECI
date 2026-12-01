@@ -98,7 +98,7 @@ export default function RewardsPage() {
         <div className="relative">
           <div className="flex items-start justify-between mb-4">
             <div>
-              <p className="text-sm font-medium opacity-80 uppercase tracking-wider">Available Points</p>
+              <p className="text-sm font-medium opacity-80">Available Points</p>
               <p className="text-5xl font-bold mt-1">{points_balance.toLocaleString()}</p>
               <p className="text-sm opacity-70 mt-1">{lifetime_points.toLocaleString()} lifetime points</p>
             </div>
@@ -132,10 +132,10 @@ export default function RewardsPage() {
             <p className="text-xs text-text-muted dark:text-gray-400 mt-2">{progressPct}% of the way to {next_tier.name}</p>
           </>
         ) : (
-          <div className="flex items-center gap-3 p-3 bg-[#F0FDF4] dark:bg-green-900/20 border border-[#BBF7D0] dark:border-green-800 rounded-lg">
-            <span className="w-8 h-8 rounded-full bg-[#407E3C] flex items-center justify-center text-white text-xs font-bold shrink-0">P</span>
+          <div className="flex items-center gap-3 p-3 bg-primary/8 dark:bg-primary/15 border border-primary/25 dark:border-primary/40 rounded-lg">
+            <span className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-xs font-bold shrink-0">P</span>
             <div>
-              <p className="font-semibold text-[#407E3C]">Platinum member</p>
+              <p className="font-semibold text-primary">Platinum member</p>
               <p className="text-xs text-text-muted dark:text-gray-400">You&apos;ve reached our highest tier. Thank you!</p>
             </div>
           </div>
@@ -193,7 +193,7 @@ export default function RewardsPage() {
               <li key={tx.id} className="py-3 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm ${
-                    tx.type === 'earned' ? 'bg-[#F0FDF4] text-[#407E3C]' : 'bg-red-50 text-error'
+                    tx.type === 'earned' ? 'bg-primary/8 text-primary' : 'bg-red-50 text-error'
                   }`}>
                     {tx.type === 'earned' ? '↑' : '↓'}
                   </div>
@@ -204,7 +204,7 @@ export default function RewardsPage() {
                     <p className="text-xs text-text-muted dark:text-gray-400">{formatDate(tx.created_at)}</p>
                   </div>
                 </div>
-                <span className={`text-sm font-bold ${tx.points > 0 ? 'text-[#407E3C]' : 'text-error'}`}>
+                <span className={`text-sm font-bold ${tx.points > 0 ? 'text-primary' : 'text-error'}`}>
                   {tx.points > 0 ? '+' : ''}{tx.points.toLocaleString()} pts
                 </span>
               </li>

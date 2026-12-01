@@ -53,13 +53,13 @@ function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
         )}
         {/* Category ribbon */}
         {category && (
-          <span className="absolute top-3 left-3 bg-[#407E3C] text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">
+          <span className="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
             {category.name}
           </span>
         )}
         {/* Exact model guarantee badge */}
         {vehicle.guaranteed_model && (
-          <span className="absolute top-3 right-3 bg-white/90 dark:bg-gray-900/90 backdrop-blur-xs text-[#407E3C] text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full border border-[#407E3C]/30">
+          <span className="absolute top-3 right-3 bg-white/90 dark:bg-gray-900/90 backdrop-blur-xs text-primary text-[10px] font-bold px-2 py-1 rounded-full border border-primary/30">
             ✓ Exact Model
           </span>
         )}
@@ -97,7 +97,7 @@ function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
           <div>
             {daily_rate != null ? (
               <div className="leading-none">
-                <span className="text-2xl font-bold text-[#407E3C]">€{daily_rate}</span>
+                <span className="text-2xl font-bold text-primary">€{daily_rate}</span>
                 <span className="text-sm text-[#9CA3AF] ml-1">/day</span>
               </div>
             ) : (
@@ -107,13 +107,13 @@ function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
           <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
             <Link
               href={`/vehicles/${id}`}
-              className="relative z-10 text-sm font-semibold text-[#407E3C] dark:text-[#5a9e56] px-3 py-2.5 rounded-xl border border-[#407E3C]/30 hover:bg-[#407E3C]/5 transition-colors"
+              className="relative z-10 text-sm font-semibold text-primary dark:text-primary-light px-3 py-2.5 rounded-xl border border-primary/30 hover:bg-primary/5 transition-colors"
             >
               Details
             </Link>
             <Link
               href={`/book/${id}`}
-              className="relative z-10 bg-[#407E3C] hover:bg-primary-hover text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors"
+              className="relative z-10 bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors"
             >
               Book Now
             </Link>

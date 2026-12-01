@@ -5,24 +5,33 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root {
+  --brand-primary: #407e3c;
+  --brand-primary-hover: #356834;
+  --brand-primary-light: #5a9e56;
+}
+
 @theme inline {
-  --color-primary: #407e3c;
-  --color-primary-hover: #356834;
-  --color-primary-light: #5a9e56;
+  /* The brand colour comes from NEXT_PUBLIC_BRAND_COLOR (see @reci/utils brand-color): each root layout sets the
+     --brand-* variables. The defaults below are RECI Transport's green, so nothing changes when it is not set. */
+  --color-primary: var(--brand-primary);
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-primary-light: var(--brand-primary-light);
 
-  --color-accent: #5a9e56;
+  --color-accent: var(--brand-primary-light);
 
-  --color-brand-green: #407e3c;
+  --color-brand-green: var(--brand-primary);
   --color-brand-white: #ffffff;
 
-  --color-text: #1a1a1a;
-  --color-text-muted: #6b7280;
+  --color-text: #0f1b2d;
+  --color-text-muted: #4e5b72;
 
   --color-error: #dc2626;
   --color-success: #16a34a;
 
-  --font-sans: Poppins, sans-serif;
-  --font-mono: JetBrains Mono, monospace;
+  /* Schibsted Grotesk (OFL), self-hosted through next/font/local in each root layout: nothing is loaded from Google. */
+  --font-sans: var(--font-brand), 'Schibsted Grotesk', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   --text-h1: 2.5rem;
   --text-h1--line-height: 1.2;

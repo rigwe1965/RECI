@@ -39,7 +39,7 @@ export default async function VehicleDetailPage(props: { params: Promise<{ id: s
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Back */}
-        <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-text-muted dark:text-gray-400 hover:text-[#407E3C] mb-6 transition-colors">
+        <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-text-muted dark:text-gray-400 hover:text-primary mb-6 transition-colors">
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
           </svg>
@@ -68,7 +68,7 @@ export default async function VehicleDetailPage(props: { params: Promise<{ id: s
                 </div>
               )}
               {guaranteed_model && (
-                <span className="absolute top-4 right-4 bg-white/90 dark:bg-gray-900/90 backdrop-blur-xs text-[#407E3C] text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border border-[#407E3C]/30">
+                <span className="absolute top-4 right-4 bg-white/90 dark:bg-gray-900/90 backdrop-blur-xs text-primary text-xs font-bold px-3 py-1.5 rounded-full border border-primary/30">
                   ✓ Exact Model
                 </span>
               )}
@@ -90,7 +90,7 @@ export default async function VehicleDetailPage(props: { params: Promise<{ id: s
           <div className="lg:col-span-2 space-y-5">
             <div>
               {category && (
-                <span className="inline-block bg-[#407E3C] text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full mb-2">
+                <span className="inline-block bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-full mb-2">
                   {category.name}
                 </span>
               )}
@@ -125,7 +125,7 @@ export default async function VehicleDetailPage(props: { params: Promise<{ id: s
                 <h3 className="text-sm font-semibold text-text dark:text-gray-200 mb-2">Features</h3>
                 <div className="flex flex-wrap gap-1.5">
                   {features.map((f) => (
-                    <span key={f} className="text-xs px-2.5 py-1 bg-[#407E3C]/10 text-[#407E3C] rounded-full font-medium">{f}</span>
+                    <span key={f} className="text-xs px-2.5 py-1 bg-primary/10 text-primary rounded-full font-medium">{f}</span>
                   ))}
                 </div>
               </div>
@@ -135,7 +135,7 @@ export default async function VehicleDetailPage(props: { params: Promise<{ id: s
             <div className="card p-5! space-y-4">
               {daily_rate != null ? (
                 <div>
-                  <span className="text-3xl font-bold text-[#407E3C]">€{daily_rate}</span>
+                  <span className="text-3xl font-bold text-primary">€{daily_rate}</span>
                   <span className="text-sm text-[#9CA3AF] ml-1">/day</span>
                   <p className="text-xs text-text-muted dark:text-gray-400 mt-1">Extras and insurance selected at checkout</p>
                 </div>

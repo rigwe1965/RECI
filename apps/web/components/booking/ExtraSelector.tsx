@@ -52,7 +52,7 @@ export default function ExtraSelector({ extras, days, recommendations = [] }: Ex
         <span
           className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${
             rec.priority === 'high'
-              ? 'bg-[#F0FDF4] text-[#407E3C] border border-[#BBF7D0]'
+              ? 'bg-primary/8 text-primary border border-primary/25'
               : 'bg-[#F9FAFB] text-text-muted border border-[#E5E7EB]'
           }`}
         >
@@ -72,7 +72,7 @@ export default function ExtraSelector({ extras, days, recommendations = [] }: Ex
           selected
             ? 'border-primary bg-primary/5 dark:bg-primary/10'
             : recMap.get(extra.id)?.priority === 'high'
-            ? 'border-[#407E3C]/30 bg-[#F0FDF4]/50 dark:bg-green-900/10 hover:border-primary/50'
+            ? 'border-primary/30 bg-primary/5 dark:bg-primary/10 hover:border-primary/50'
             : 'border-[#E5E7EB] dark:border-gray-600 hover:border-primary/50'
         }`}
       >
@@ -104,7 +104,7 @@ export default function ExtraSelector({ extras, days, recommendations = [] }: Ex
   return (
     <div className="space-y-6">
       {recommendations.length > 0 && (
-        <div className="flex items-center gap-2 text-xs text-[#407E3C] font-medium">
+        <div className="flex items-center gap-2 text-xs text-primary font-medium">
           <span>Extras suggested based on your trip dates and vehicle</span>
         </div>
       )}

@@ -37,7 +37,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
                 >
                   {item.label}
                   {item.href === '/account/corporate' && profile?.corporate_account_id && (
-                    <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded-sm text-xs font-medium bg-[#F0FDF4] dark:bg-green-900/30 text-[#407E3C]">
+                    <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded-sm text-xs font-medium bg-primary/8 dark:bg-primary/20 text-primary">
                       Active
                     </span>
                   )}

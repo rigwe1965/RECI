@@ -57,7 +57,7 @@ const SEVERITY_CONFIG: Record<Severity, { label: string; bg: string; text: strin
 function SeverityBadge({ severity }: { severity: Severity }) {
   const cfg = SEVERITY_CONFIG[severity]
   return (
-    <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide border ${cfg.bg} ${cfg.text} ${cfg.border}`}>
+    <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold border ${cfg.bg} ${cfg.text} ${cfg.border}`}>
       <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
       {cfg.label}
     </span>
@@ -126,7 +126,7 @@ export default function MaintenancePage() {
             { label: 'Warning', value: summary.warning, color: 'text-yellow-600 dark:text-yellow-400' },
           ].map((s) => (
             <div key={s.label} className="bg-white dark:bg-gray-900 border border-[#E5E7EB] dark:border-gray-700 rounded-xl p-4">
-              <p className="text-xs text-text-muted dark:text-gray-400 font-medium uppercase tracking-wide">{s.label}</p>
+              <p className="text-xs text-text-muted dark:text-gray-400 font-medium">{s.label}</p>
               <p className={`text-3xl font-bold mt-1 ${s.color}`}>{s.value}</p>
             </div>
           ))}
@@ -150,8 +150,8 @@ export default function MaintenancePage() {
         </div>
       ) : visibleVehicles.length === 0 ? (
         <div className="bg-white dark:bg-gray-900 border border-[#E5E7EB] dark:border-gray-700 rounded-xl p-12 text-center">
-          <div className="w-12 h-12 bg-[#F0FDF4] dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-3">
-            <svg className="w-6 h-6 text-[#407E3C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <div className="w-12 h-12 bg-primary/8 dark:bg-primary/15 rounded-full flex items-center justify-center mx-auto mb-3">
+            <svg className="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
           </div>
@@ -202,14 +202,14 @@ export default function MaintenancePage() {
                   <div className="flex flex-col items-end gap-2 shrink-0">
                     <Link
                       href={`/fleet/${v.id}`}
-                      className="text-xs font-medium text-[#407E3C] hover:underline"
+                      className="text-xs font-medium text-primary hover:underline"
                     >
                       Edit vehicle
                     </Link>
                     <button
                       onClick={() => markServiced(v.id)}
                       disabled={resolvingId === v.id}
-                      className="text-xs font-semibold px-3 py-1.5 bg-[#407E3C] hover:bg-primary-hover text-white rounded-lg transition-colors disabled:opacity-50"
+                      className="text-xs font-semibold px-3 py-1.5 bg-primary hover:bg-primary-hover text-white rounded-lg transition-colors disabled:opacity-50"
                     >
                       {resolvingId === v.id ? 'Saving…' : 'Mark Serviced'}
                     </button>

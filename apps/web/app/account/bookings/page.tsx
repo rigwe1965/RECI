@@ -16,7 +16,7 @@ interface BookingRow {
 
 const STATUS_STYLES: Record<string, string> = {
   pending: 'bg-yellow-50 dark:bg-yellow-900/20 text-yellow-700 dark:text-yellow-400 border-yellow-200 dark:border-yellow-800',
-  confirmed: 'bg-[#F0FDF4] dark:bg-green-900/20 text-[#407E3C] border-[#BBF7D0] dark:border-green-800',
+  confirmed: 'bg-[#F0FDF4] dark:bg-green-900/20 text-success border-[#BBF7D0] dark:border-green-800',   // status colour, not the brand colour
   active: 'bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800',
   completed: 'bg-[#F9FAFB] dark:bg-gray-800 text-text-muted dark:text-gray-400 border-[#E5E7EB] dark:border-gray-600',
   cancelled: 'bg-red-50 dark:bg-red-900/20 text-error border-red-200 dark:border-red-800',
@@ -110,7 +110,7 @@ export default function AccountBookingsPage() {
                 {b.status === 'active' && (
                   <Link
                     href={`/account/bookings/${b.id}/inspect-pickup`}
-                    className="text-xs text-[#407E3C] font-medium hover:underline block"
+                    className="text-xs text-primary font-medium hover:underline block"
                   >
                     Inspect vehicle →
                   </Link>

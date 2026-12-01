@@ -15,7 +15,7 @@ interface EventStats {
 }
 
 const STATUS_META: Record<string, { label: string; color: string; dot: string }> = {
-  confirmed: { label: 'Confirmed', color: '#407E3C', dot: 'bg-[#407E3C]' },
+  confirmed: { label: 'Confirmed', color: '#16A34A', dot: 'bg-success' },   // status colour, not the brand colour
   pending:   { label: 'Pending',   color: '#F97316', dot: 'bg-[#F97316]' },
   active:    { label: 'Active',    color: '#3B82F6', dot: 'bg-[#3B82F6]' },
   completed: { label: 'Completed', color: '#9CA3AF', dot: 'bg-[#9CA3AF]' },
@@ -201,7 +201,7 @@ export default function CalendarPage() {
       {/* Stats row */}
       {stats && (
         <div className="flex gap-2.5 flex-wrap">
-          <StatCard label="Vehicles" value={stats.vehicles} dot="bg-[#407E3C]" />
+          <StatCard label="Vehicles" value={stats.vehicles} dot="bg-primary" />
           {visibleStats.map(([key, { label, dot }]) => (
             <StatCard key={key} label={label} value={stats[key as keyof EventStats] as number} dot={dot} />
           ))}
