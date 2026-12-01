@@ -8,7 +8,7 @@ import Navbar from '@/components/layout/Navbar'
 import CheckoutStepper from '@/components/booking/CheckoutStepper'
 import OrderSummary from '@/components/booking/OrderSummary'
 import { useBookingStore } from '@/hooks/useBookingStore'
-import { formatEUR, apiErrorMessage } from '@reci/utils'
+import { formatEUR, apiErrorMessage, brandColor } from '@reci/utils'
 
 export const dynamic = 'force-dynamic'
 
@@ -90,7 +90,7 @@ function PaymentForm({ bookingId, bookingRef, amount }: PaymentFormProps) {
       </div>
 
       <div className="flex items-center justify-center gap-2 text-xs text-text-muted dark:text-gray-400">
-        <svg className="w-4 h-4 text-[#407E3C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg className="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
         Secured by Stripe. Your card details are never stored on our servers.
@@ -183,7 +183,7 @@ export default function BookPaymentPage() {
                   appearance: {
                     theme: 'stripe',
                     variables: {
-                      colorPrimary: '#407E3C',
+                      colorPrimary: brandColor.primary,
                       colorBackground: '#ffffff',
                       colorText: '#1A1A1A',
                       colorDanger: '#DC2626',

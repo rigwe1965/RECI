@@ -36,7 +36,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-base bg-[#407E3C] group-hover:bg-primary-hover transition-colors shadow-xs">
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-base bg-primary group-hover:bg-primary-hover transition-colors shadow-xs">
             R
           </div>
           <div className="leading-none">
@@ -70,7 +70,7 @@ export default function Navbar() {
                 onClick={() => setDropdownOpen((o) => !o)}
                 className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-[#F9FAFB] dark:hover:bg-gray-800 transition-colors"
               >
-                <div className="w-8 h-8 rounded-full bg-[#407E3C] text-white flex items-center justify-center text-xs font-bold">
+                <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs font-bold">
                   {(user.email ?? '?')[0].toUpperCase()}
                 </div>
                 <svg className={`w-3.5 h-3.5 text-[#9CA3AF] dark:text-gray-500 transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -92,7 +92,7 @@ export default function Navbar() {
                       key={href}
                       href={href}
                       onClick={() => setDropdownOpen(false)}
-                      className="block px-4 py-2 text-sm text-[#374151] dark:text-gray-300 hover:bg-[#F9FAFB] dark:hover:bg-gray-800 hover:text-[#407E3C] transition-colors"
+                      className="block px-4 py-2 text-sm text-[#374151] dark:text-gray-300 hover:bg-[#F9FAFB] dark:hover:bg-gray-800 hover:text-primary transition-colors"
                     >
                       {label}
                     </Link>
@@ -115,7 +115,7 @@ export default function Navbar() {
               </Link>
               <Link
                 href="/auth/register"
-                className="text-sm font-semibold text-white bg-[#407E3C] hover:bg-primary-hover px-4 py-2 rounded-lg transition-colors"
+                className="text-sm font-semibold text-white bg-primary hover:bg-primary-hover px-4 py-2 rounded-lg transition-colors"
               >
                 Register
               </Link>

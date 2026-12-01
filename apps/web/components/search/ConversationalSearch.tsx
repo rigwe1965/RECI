@@ -58,7 +58,7 @@ export default function ConversationalSearch({ onResult }: ConversationalSearchP
   return (
     <div>
       <div className="flex items-center gap-2 mb-2">
-        <span className="text-xs font-semibold text-[#407E3C] uppercase tracking-widest">Vehicle Search</span>
+        <span className="text-xs font-semibold text-primary">Vehicle Search</span>
         <span className="text-xs text-[#9CA3AF]">— describe what you need in plain language</span>
       </div>
       <form onSubmit={handleSubmit} className="flex gap-2">
@@ -70,12 +70,12 @@ export default function ConversationalSearch({ onResult }: ConversationalSearchP
           placeholder='e.g. "I need a van for moving next Saturday, 3 days"'
           disabled={loading}
           maxLength={500}
-          className="flex-1 border border-[#E5E7EB] dark:border-gray-600 rounded-lg px-4 py-2.5 text-sm text-text dark:text-gray-100 placeholder:text-[#9CA3AF] dark:placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-[#407E3C] focus:border-transparent transition-shadow bg-[#F9FAFB] dark:bg-gray-800"
+          className="flex-1 border border-[#E5E7EB] dark:border-gray-600 rounded-lg px-4 py-2.5 text-sm text-text dark:text-gray-100 placeholder:text-[#9CA3AF] dark:placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent transition-shadow bg-[#F9FAFB] dark:bg-gray-800"
         />
         <button
           type="submit"
           disabled={loading || !query.trim()}
-          className="flex items-center gap-2 bg-[#407E3C] hover:bg-primary-hover disabled:opacity-40 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors whitespace-nowrap"
+          className="flex items-center gap-2 bg-primary hover:bg-primary-hover disabled:opacity-40 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors whitespace-nowrap"
         >
           {loading ? (
             <>

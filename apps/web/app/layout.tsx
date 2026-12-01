@@ -1,17 +1,17 @@
-import { brand } from '@reci/utils'
+import { brand, brandColor, brandColorCss } from '@reci/utils'
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { headers } from 'next/headers'
-import { Poppins } from 'next/font/google'
+import localFont from 'next/font/local'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import CookieBanner from '@/components/CookieBanner'
 import { PostHogProvider } from '@/components/PostHogProvider'
 import './globals.css'
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-poppins',
+const brandFont = localFont({
+  src: './fonts/SchibstedGrotesk-latin-wght.woff2',
+  weight: '400 900',
+  variable: '--font-brand',
   display: 'swap',
 })
 
@@ -57,8 +57,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const nonce = (await headers()).get('x-nonce') ?? undefined
 
   return (
-    <html lang="en" className={poppins.variable} suppressHydrationWarning>
+    <html lang="en" className={brandFont.variable} suppressHydrationWarning>
       <head>
+        <style dangerouslySetInnerHTML={{ __html: brandColorCss(brandColor) }} />
         {/* nonce is intentionally stripped from the client RSC payload by Next.js
             for security, so it will always mismatch on hydration — harmless, since
             only the server-rendered value needs to match the CSP header. */}
@@ -71,8 +72,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         ` }} />
       </head>
       <body
-        className="bg-[#F9FAFB] dark:bg-gray-950 transition-colors duration-150"
-        style={{ fontFamily: 'var(--font-poppins), Poppins, sans-serif' }}
+        className="bg-[#F3F4F6] dark:bg-gray-950 transition-colors duration-150"
+        style={{ fontFamily: 'var(--font-brand), system-ui, sans-serif' }}
       >
         <ThemeProvider>
           <Suspense fallback={null}>

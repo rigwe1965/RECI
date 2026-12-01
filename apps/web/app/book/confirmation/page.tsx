@@ -160,8 +160,8 @@ function BookConfirmationContent() {
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           {/* Success header */}
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-[#F0FDF4] border-2 border-[#407E3C] rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-8 h-8 text-[#407E3C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="w-16 h-16 bg-primary/8 border-2 border-primary rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
               </svg>
             </div>
@@ -170,8 +170,8 @@ function BookConfirmationContent() {
           </div>
 
           {/* Booking ref */}
-          <div className="bg-[#F0FDF4] dark:bg-green-900/20 border border-[#BBF7D0] dark:border-green-800 rounded-lg p-4 text-center mb-6">
-            <p className="text-xs font-semibold text-[#407E3C] uppercase tracking-wider mb-1">Booking Reference</p>
+          <div className="bg-primary/8 dark:bg-primary/15 border border-primary/25 dark:border-primary/40 rounded-lg p-4 text-center mb-6">
+            <p className="text-xs font-semibold text-primary mb-1">Booking Reference</p>
             <p className="text-3xl font-bold font-mono text-text dark:text-gray-100">{booking.booking_ref}</p>
           </div>
 
@@ -185,7 +185,7 @@ function BookConfirmationContent() {
           <div className="card space-y-5 mb-6">
             {/* Vehicle */}
             <div className="pb-4 border-b border-[#E5E7EB] dark:border-gray-700">
-              <p className="text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider mb-1">Vehicle</p>
+              <p className="text-xs font-semibold text-text-muted dark:text-gray-400 mb-1">Vehicle</p>
               <p className="text-base font-semibold text-text dark:text-gray-100">
                 {booking.vehicle.year} {booking.vehicle.make} {booking.vehicle.model}
               </p>
@@ -197,25 +197,25 @@ function BookConfirmationContent() {
             {/* Dates */}
             <div className="grid grid-cols-2 gap-4 pb-4 border-b border-[#E5E7EB] dark:border-gray-700">
               <div>
-                <p className="text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider mb-1">Pick-up</p>
+                <p className="text-xs font-semibold text-text-muted dark:text-gray-400 mb-1">Pick-up</p>
                 <p className="text-sm text-text dark:text-gray-200">{formatDatetime(booking.pickup_datetime)}</p>
               </div>
               <div>
-                <p className="text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider mb-1">Drop-off</p>
+                <p className="text-xs font-semibold text-text-muted dark:text-gray-400 mb-1">Drop-off</p>
                 <p className="text-sm text-text dark:text-gray-200">{formatDatetime(booking.dropoff_datetime)}</p>
               </div>
             </div>
 
             {/* Driver */}
             <div className="pb-4 border-b border-[#E5E7EB] dark:border-gray-700">
-              <p className="text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider mb-1">Driver</p>
+              <p className="text-xs font-semibold text-text-muted dark:text-gray-400 mb-1">Driver</p>
               <p className="text-sm text-text dark:text-gray-200">{booking.driver_first_name} {booking.driver_last_name}</p>
             </div>
 
             {/* Extras */}
             {booking.extras.length > 0 && (
               <div className="pb-4 border-b border-[#E5E7EB] dark:border-gray-700">
-                <p className="text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider mb-2">Extras</p>
+                <p className="text-xs font-semibold text-text-muted dark:text-gray-400 mb-2">Extras</p>
                 <ul className="space-y-1">
                   {booking.extras.map((e, i) => (
                     <li key={i} className="flex justify-between text-sm">
@@ -235,19 +235,19 @@ function BookConfirmationContent() {
           </div>
 
           {/* What happens next */}
-          <div className="card bg-[#F9FAFB] dark:bg-gray-800/50 border-l-4 border-l-[#407E3C] mb-8">
+          <div className="card bg-[#F9FAFB] dark:bg-gray-800/50 border-l-4 border-l-primary mb-8">
             <p className="text-sm font-semibold text-text dark:text-gray-100 mb-3">What happens next</p>
             <ul className="space-y-2 text-sm text-text-muted dark:text-gray-400">
               <li className="flex gap-2">
-                <span className="text-[#407E3C] mt-0.5">•</span>
+                <span className="text-primary mt-0.5">•</span>
                 Your vehicle will be ready at <strong className="text-text dark:text-gray-200">{brand.hqName}</strong> at the pick-up time.
               </li>
               <li className="flex gap-2">
-                <span className="text-[#407E3C] mt-0.5">•</span>
+                <span className="text-primary mt-0.5">•</span>
                 Bring your <strong className="text-text dark:text-gray-200">driving licence</strong> and this confirmation email.
               </li>
               <li className="flex gap-2">
-                <span className="text-[#407E3C] mt-0.5">•</span>
+                <span className="text-primary mt-0.5">•</span>
                 Questions? Call us at <strong className="text-text dark:text-gray-200">+49 30 0000 0000</strong>
               </li>
             </ul>
@@ -271,7 +271,7 @@ function BookConfirmationContent() {
             </Link>
             <Link
               href="/account/bookings"
-              className="px-8 py-3 inline-block text-sm font-semibold border border-[#407E3C] text-[#407E3C] rounded-md hover:bg-[#F0FDF4] dark:hover:bg-green-900/20 transition-colors"
+              className="px-8 py-3 inline-block text-sm font-semibold border border-primary text-primary rounded-md hover:bg-primary/8 dark:hover:bg-primary/15 transition-colors"
             >
               View in My Bookings
             </Link>

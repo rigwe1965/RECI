@@ -93,7 +93,7 @@ export default function IntegrationsPage() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="font-semibold text-text text-sm">{integration.name}</h3>
-                    <span className="shrink-0 text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-full bg-[#F3F4F6] text-[#9CA3AF]">
+                    <span className="shrink-0 text-[10px] font-bold px-2 py-1 rounded-full bg-[#F3F4F6] text-[#9CA3AF]">
                       Coming Soon
                     </span>
                   </div>
@@ -101,7 +101,7 @@ export default function IntegrationsPage() {
                   <ul className="space-y-1">
                     {integration.benefits.map((b) => (
                       <li key={b} className="text-xs text-[#374151] flex items-start gap-1.5">
-                        <span className="text-[#407E3C] font-bold mt-px shrink-0">✓</span>
+                        <span className="text-primary font-bold mt-px shrink-0">✓</span>
                         {b}
                       </li>
                     ))}

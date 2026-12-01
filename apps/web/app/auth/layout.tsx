@@ -1,6 +1,6 @@
 'use client'
 
-import { brand } from '@reci/utils'
+import { brand, brandColor } from '@reci/utils'
 import { useTheme } from '@/components/ThemeProvider'
 
 function ThemeToggle() {
@@ -9,7 +9,7 @@ function ThemeToggle() {
     <button
       onClick={toggle}
       aria-label="Toggle theme"
-      className="fixed top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center bg-white dark:bg-gray-800 border border-[#E5E7EB] dark:border-gray-700 text-text-muted dark:text-gray-300 hover:border-[#407E3C] transition-colors shadow-xs"
+      className="fixed top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center bg-white dark:bg-gray-800 border border-[#E5E7EB] dark:border-gray-700 text-text-muted dark:text-gray-300 hover:border-primary transition-colors shadow-xs"
     >
       {theme === 'dark' ? (
         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -31,7 +31,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <div className="mb-8 flex items-center gap-3">
         <div
           className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold"
-          style={{ backgroundColor: '#407E3C' }}
+          style={{ backgroundColor: brandColor.primary }}
         >
           R
         </div>

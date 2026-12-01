@@ -26,7 +26,7 @@ const Schema = z.object({
 })
 type FormData = z.infer<typeof Schema>
 
-const inputCls = 'w-full border border-[#E5E7EB] dark:border-gray-600 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-gray-800 text-text dark:text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-[#407E3C] focus:border-transparent transition-colors'
+const inputCls = 'w-full border border-[#E5E7EB] dark:border-gray-600 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-gray-800 text-text dark:text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent transition-colors'
 const labelCls = 'block text-sm font-medium text-text dark:text-gray-200 mb-1.5'
 
 export default function EditVehiclePage(props: { params: Promise<{ id: string }> }) {
@@ -169,9 +169,9 @@ export default function EditVehiclePage(props: { params: Promise<{ id: string }>
         {/* Exact model guarantee toggle */}
         <div className="border-t border-[#F3F4F6] dark:border-gray-800 pt-5">
           <label className="flex items-start gap-3 cursor-pointer group">
-            <input type="checkbox" {...register('guaranteed_model')} className="mt-0.5 w-4 h-4 accent-[#407E3C] cursor-pointer" />
+            <input type="checkbox" {...register('guaranteed_model')} className="mt-0.5 w-4 h-4 accent-primary cursor-pointer" />
             <div>
-              <p className="text-sm font-medium text-text dark:text-gray-200 group-hover:text-[#407E3C] transition-colors">Exact Model Guaranteed</p>
+              <p className="text-sm font-medium text-text dark:text-gray-200 group-hover:text-primary transition-colors">Exact Model Guaranteed</p>
               <p className="text-xs text-[#9CA3AF] dark:text-gray-500 mt-0.5">Customer is guaranteed this exact vehicle, not &ldquo;or similar&rdquo;. Show badge on listing.</p>
             </div>
           </label>
@@ -182,7 +182,7 @@ export default function EditVehiclePage(props: { params: Promise<{ id: string }>
         )}
 
         <div className="flex gap-3 pt-1">
-          <button type="submit" disabled={isSubmitting} className="flex-1 bg-[#407E3C] hover:bg-primary-hover text-white font-semibold py-2.5 rounded-lg text-sm transition-colors disabled:opacity-50 shadow-xs">
+          <button type="submit" disabled={isSubmitting} className="flex-1 bg-primary hover:bg-primary-hover text-white font-semibold py-2.5 rounded-lg text-sm transition-colors disabled:opacity-50 shadow-xs">
             {isSubmitting ? 'Saving…' : 'Save changes'}
           </button>
           {confirmDeactivate ? (

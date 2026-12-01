@@ -20,7 +20,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
         <h1 className="text-xl font-bold text-text dark:text-gray-100 mb-2">Something went wrong</h1>
         <p className="text-sm text-text-muted dark:text-gray-400 mb-6">An unexpected error occurred. Please try again.</p>
         <div className="flex gap-3 justify-center">
-          <button onClick={reset} className="bg-[#407E3C] hover:bg-primary-hover text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors">
+          <button onClick={reset} className="bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors">
             Try again
           </button>
           <Link href="/" className="border border-[#E5E7EB] dark:border-gray-700 text-text dark:text-gray-100 text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">

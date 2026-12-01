@@ -75,7 +75,7 @@ function ResetPasswordContent() {
       <div className="w-full max-w-sm">
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 bg-[#407E3C] rounded-xl mb-3 shadow-md">
+          <div className="inline-flex items-center justify-center w-12 h-12 bg-primary rounded-xl mb-3 shadow-md">
             <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
@@ -103,12 +103,12 @@ function ResetPasswordContent() {
             </div>
           ) : !ready ? (
             <div className="text-center py-6 space-y-2">
-              <div className="w-8 h-8 border-2 border-[#407E3C] border-t-transparent rounded-full animate-spin mx-auto" />
+              <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
               <p className="text-sm text-text-muted dark:text-gray-400">Verifying reset link…</p>
               {!required && (
                 <p className="text-xs text-[#9CA3AF] dark:text-gray-500">
                   If this takes too long, the link may have expired.{' '}
-                  <a href="/auth/forgot-password" className="text-[#407E3C] hover:underline">Request a new one</a>.
+                  <a href="/auth/forgot-password" className="text-primary hover:underline">Request a new one</a>.
                 </p>
               )}
             </div>
@@ -148,7 +148,7 @@ function ResetPasswordContent() {
               <button
                 type="submit"
                 disabled={loading || !password || !confirm}
-                className="w-full bg-[#407E3C] hover:bg-primary-hover text-white font-semibold py-2.5 rounded-lg text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-xs"
+                className="w-full bg-primary hover:bg-primary-hover text-white font-semibold py-2.5 rounded-lg text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-xs"
               >
                 {loading ? 'Updating…' : 'Update password'}
               </button>

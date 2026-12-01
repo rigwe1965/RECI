@@ -1,5 +1,6 @@
 'use client'
 
+import { brandColor } from '@reci/utils'
 import { useEffect } from 'react'
 import * as Sentry from '@sentry/nextjs'
 
@@ -23,7 +24,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
             <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
               <button
                 onClick={reset}
-                style={{ background: '#407E3C', color: '#fff', border: 'none', padding: '10px 20px', borderRadius: 12, fontWeight: 600, fontSize: 14, cursor: 'pointer' }}
+                style={{ background: brandColor.primary, color: '#fff', border: 'none', padding: '10px 20px', borderRadius: 12, fontWeight: 600, fontSize: 14, cursor: 'pointer' }}
               >
                 Try again
               </button>

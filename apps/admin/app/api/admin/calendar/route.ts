@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 
 const STATUS_COLORS: Record<string, string> = {
   pending: '#F97316',
-  confirmed: '#407E3C',
+  confirmed: '#16A34A',   // status colour (green), not the brand colour
   active: '#3B82F6',
   completed: '#9CA3AF',
   cancelled: '#DC2626',

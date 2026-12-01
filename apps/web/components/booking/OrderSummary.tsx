@@ -109,7 +109,7 @@ function OrderSummary() {
 
         {/* Points discount line */}
         {usePoints && pointsDiscount > 0 && (
-          <div className="flex justify-between text-[#407E3C] font-medium">
+          <div className="flex justify-between text-primary font-medium">
             <span>Points discount ({maxRedeemPoints} pts)</span>
             <span>−{formatEUR(pointsDiscount)}</span>
           </div>
@@ -118,11 +118,11 @@ function OrderSummary() {
 
       {/* Loyalty points redemption */}
       {loyalty && loyalty.points_balance >= POINTS_TO_EUR && baseTotal > 0 && (
-        <div className="mb-4 p-3 bg-[#F0FDF4] dark:bg-green-900/20 border border-[#BBF7D0] dark:border-green-800 rounded-lg">
+        <div className="mb-4 p-3 bg-primary/8 dark:bg-primary/15 border border-primary/25 dark:border-primary/40 rounded-lg">
           <div className="flex items-center justify-between mb-1">
             <div className="flex items-center gap-2">
               <span className="text-base">★</span>
-              <span className="text-sm font-semibold text-[#407E3C]">
+              <span className="text-sm font-semibold text-primary">
                 {loyalty.points_balance.toLocaleString()} pts available
               </span>
             </div>
@@ -140,9 +140,9 @@ function OrderSummary() {
               type="checkbox"
               checked={usePoints}
               onChange={(e) => setUsePoints(e.target.checked)}
-              className="w-4 h-4 accent-[#407E3C] cursor-pointer"
+              className="w-4 h-4 accent-primary cursor-pointer"
             />
-            <span className="text-xs text-[#407E3C]">
+            <span className="text-xs text-primary">
               Use {maxRedeemPoints} points → save {formatEUR(maxRedeemPoints / POINTS_TO_EUR)}
             </span>
           </label>

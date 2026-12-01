@@ -101,7 +101,7 @@ function UsersContent() {
         {isAdmin && (
           <Link
             href="/dashboard/users/create"
-            className="inline-flex items-center gap-2 bg-[#407E3C] hover:bg-primary-hover text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-xs transition-colors"
+            className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-xs transition-colors"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -121,7 +121,7 @@ function UsersContent() {
             placeholder="Search name or email…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-8 pr-3 py-2 border border-[#E5E7EB] dark:border-gray-700 rounded-lg text-sm w-64 bg-white dark:bg-gray-900 text-text dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-[#407E3C] transition-colors"
+            className="pl-8 pr-3 py-2 border border-[#E5E7EB] dark:border-gray-700 rounded-lg text-sm w-64 bg-white dark:bg-gray-900 text-text dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-primary transition-colors"
           />
         </div>
       </div>
@@ -131,7 +131,7 @@ function UsersContent() {
           <thead>
             <tr className="border-b border-[#E5E7EB] dark:border-gray-700 bg-[#F9FAFB] dark:bg-gray-800/50">
               {['Name', 'Email', 'Role', 'Status', 'Joined', ...(isAdmin ? ['Actions'] : [])].map((h) => (
-                <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-[#9CA3AF] dark:text-gray-500 uppercase tracking-wider">{h}</th>
+                <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-[#9CA3AF] dark:text-gray-500">{h}</th>
               ))}
             </tr>
           </thead>
@@ -143,7 +143,7 @@ function UsersContent() {
                 <td colSpan={isAdmin ? 6 : 5} className="px-4 py-12 text-center">
                   <p className="text-sm text-text-muted dark:text-gray-400">No internal users found.</p>
                   {isAdmin && (
-                    <Link href="/dashboard/users/create" className="text-xs text-[#407E3C] hover:underline mt-1 inline-block">
+                    <Link href="/dashboard/users/create" className="text-xs text-primary hover:underline mt-1 inline-block">
                       Create the first one
                     </Link>
                   )}
@@ -155,7 +155,7 @@ function UsersContent() {
                 <tr key={u.id} className="border-b border-[#F3F4F6] dark:border-gray-800 hover:bg-[#F9FAFB] dark:hover:bg-gray-800/40 transition-colors last:border-0">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-full bg-[#407E3C]/10 dark:bg-[#407E3C]/20 flex items-center justify-center text-[#407E3C] text-[10px] font-bold shrink-0">
+                      <div className="w-7 h-7 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary text-[10px] font-bold shrink-0">
                         {initials}
                       </div>
                       <span className="font-medium text-text dark:text-gray-100">{u.first_name} {u.last_name}</span>
@@ -166,7 +166,7 @@ function UsersContent() {
                     <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
                       u.role === 'admin'
                         ? 'bg-purple-50 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400'
-                        : 'bg-[#407E3C]/10 text-[#407E3C] dark:bg-[#407E3C]/20'
+                        : 'bg-primary/10 text-primary dark:bg-primary/20'
                     }`}>{u.role}</span>
                   </td>
                   <td className="px-4 py-3">

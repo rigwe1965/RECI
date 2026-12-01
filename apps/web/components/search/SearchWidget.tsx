@@ -28,7 +28,7 @@ interface SearchWidgetProps {
   onSearch?: () => void
 }
 
-const inputCls = "w-full border border-[#E5E7EB] dark:border-gray-600 rounded-lg px-3 py-2.5 text-sm text-text dark:text-gray-100 placeholder:text-[#9CA3AF] dark:placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-[#407E3C] focus:border-transparent transition-shadow bg-white dark:bg-gray-800"
+const inputCls = "w-full border border-[#E5E7EB] dark:border-gray-600 rounded-lg px-3 py-2.5 text-sm text-text dark:text-gray-100 placeholder:text-[#9CA3AF] dark:placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent transition-shadow bg-white dark:bg-gray-800"
 const labelCls = "block text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wide mb-1.5"
 
 export default function SearchWidget({ initialValues, onSearch }: SearchWidgetProps) {
@@ -150,7 +150,7 @@ export default function SearchWidget({ initialValues, onSearch }: SearchWidgetPr
           </div>
           <button
             type="submit"
-            className="shrink-0 bg-[#407E3C] hover:bg-primary-hover text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors whitespace-nowrap"
+            className="shrink-0 bg-primary hover:bg-primary-hover text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors whitespace-nowrap"
           >
             Search
           </button>

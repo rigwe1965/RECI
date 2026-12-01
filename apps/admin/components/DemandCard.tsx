@@ -23,7 +23,7 @@ export default function DemandCard({ rows }: DemandCardProps) {
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-sm font-semibold text-text dark:text-gray-100">Fleet Demand Today</h2>
         <div className="flex gap-3 text-xs text-text-muted dark:text-gray-400">
-          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#407E3C]" />Normal</span>
+          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-success" />Normal</span>
           <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-orange-500" />High</span>
           <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-red-500" />Peak</span>
         </div>

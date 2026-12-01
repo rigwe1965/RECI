@@ -41,7 +41,7 @@ export default function TopBar({ onMenuOpen }: { onMenuOpen?: () => void }) {
         href="https://web-lilac-nine-19.vercel.app"
         target="_blank"
         rel="noopener noreferrer"
-        className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#407E3C] dark:text-[#5a9e56] border border-[#407E3C]/30 dark:border-[#5a9e56]/30 hover:bg-[#407E3C]/5 dark:hover:bg-[#5a9e56]/10 px-3 py-1.5 rounded-lg transition-colors mr-1"
+        className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-primary dark:text-primary-light border border-primary/30 dark:border-primary-light/30 hover:bg-primary/5 dark:hover:bg-primary-light/10 px-3 py-1.5 rounded-lg transition-colors mr-1"
       >
         View Site
         <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -51,7 +51,7 @@ export default function TopBar({ onMenuOpen }: { onMenuOpen?: () => void }) {
       <button
         onClick={toggle}
         aria-label="Toggle theme"
-        className="w-9 h-9 rounded-full flex items-center justify-center bg-white dark:bg-gray-800 border border-[#E5E7EB] dark:border-gray-700 text-text-muted dark:text-gray-300 hover:border-[#407E3C] transition-colors shadow-xs"
+        className="w-9 h-9 rounded-full flex items-center justify-center bg-white dark:bg-gray-800 border border-[#E5E7EB] dark:border-gray-700 text-text-muted dark:text-gray-300 hover:border-primary transition-colors shadow-xs"
       >
         {isDark ? <SunIcon /> : <MoonIcon />}
       </button>

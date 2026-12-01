@@ -31,23 +31,18 @@ export default function HomePage() {
       {/* Hero */}
       <div
         className="relative overflow-hidden"
-        style={{
-          background: 'linear-gradient(135deg, #1A2E18 0%, #2d4d29 50%, #407E3C 100%)',
-        }}
+        style={{ background: '#0F1B2D' }}
       >
-        {/* Decorative circles */}
-        <div className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-10 bg-white -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full opacity-10 bg-[#5a9e56] translate-y-1/2 -translate-x-1/4" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-32">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 text-[#5a9e56] text-sm font-semibold uppercase tracking-widest mb-4">
-              <span className="w-6 h-px bg-[#5a9e56]" />
+            <span className="inline-flex items-center gap-2 text-primary-light text-sm font-semibold mb-4">
+              <span className="w-6 h-px bg-primary-light" />
               {brand.city}&apos;s AI-Native Rental
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight sm:leading-none mb-4">
               Find your<br />
-              <span className="text-[#5a9e56]">perfect vehicle</span>
+              <span className="text-primary-light">perfect vehicle</span>
             </h1>
             <p className="text-[#9CA3AF] text-lg">
               Search by typing what you need — our AI understands you.
@@ -67,7 +62,7 @@ export default function HomePage() {
               { label: `3 ${brand.city} pickup locations` },
             ].map(({ label }) => (
               <span key={label} className="flex items-center gap-1.5 text-xs text-white/80 font-medium">
-                <span className="w-1 h-1 rounded-full bg-[#5a9e56] shrink-0" />
+                <span className="w-1 h-1 rounded-full bg-primary-light shrink-0" />
                 {label}
               </span>
             ))}
@@ -84,7 +79,7 @@ export default function HomePage() {
               onClick={() => setSearchMode('ai')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 searchMode === 'ai'
-                  ? 'bg-[#407E3C] text-white'
+                  ? 'bg-primary text-white'
                   : 'text-text-muted dark:text-gray-400 hover:bg-[#F3F4F6] dark:hover:bg-gray-800'
               }`}
             >
@@ -95,7 +90,7 @@ export default function HomePage() {
               onClick={() => setSearchMode('filters')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 searchMode === 'filters'
-                  ? 'bg-[#407E3C] text-white'
+                  ? 'bg-primary text-white'
                   : 'text-text-muted dark:text-gray-400 hover:bg-[#F3F4F6] dark:hover:bg-gray-800'
               }`}
             >

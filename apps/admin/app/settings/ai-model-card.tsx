@@ -55,7 +55,7 @@ export default function AiModelCard() {
       )}
       <fieldset disabled={saving || !state.ready} className="space-y-2">
         {options.map((o) => (
-          <label key={o.id ?? 'builtin'} className="flex items-start gap-3 border border-[#E5E7EB] dark:border-gray-700 rounded-lg p-3 cursor-pointer has-checked:border-[#407E3C]">
+          <label key={o.id ?? 'builtin'} className="flex items-start gap-3 border border-[#E5E7EB] dark:border-gray-700 rounded-lg p-3 cursor-pointer has-checked:border-primary">
             <input type="radio" name="ai-model" className="mt-1" checked={state.model === o.id} onChange={() => choose(o.id)} />
             <span className="text-sm">
               <span className="font-medium text-text dark:text-gray-100">{o.label}</span>

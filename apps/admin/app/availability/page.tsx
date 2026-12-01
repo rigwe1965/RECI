@@ -15,10 +15,10 @@ function AvailabilitySkeleton() {
 }
 
 function Label({ children }: { children: React.ReactNode }) {
-  return <label className="block text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider mb-1.5">{children}</label>
+  return <label className="block text-xs font-semibold text-text-muted dark:text-gray-400 mb-1.5">{children}</label>
 }
 
-const inputCls = 'w-full border border-[#E5E7EB] dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-text dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-[#407E3C] focus:border-transparent transition-colors'
+const inputCls = 'w-full border border-[#E5E7EB] dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-text dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent transition-colors'
 
 const fmtDate = (d: string) =>
   new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -102,7 +102,7 @@ export default function AvailabilityPage() {
 
       {/* Add block form */}
       <div className="bg-white dark:bg-gray-900 border border-[#E5E7EB] dark:border-gray-700 rounded-xl p-5 shadow-xs">
-        <p className="text-xs font-bold text-text-muted dark:text-gray-400 uppercase tracking-wider mb-4">Block Vehicle</p>
+        <p className="text-xs font-bold text-text-muted dark:text-gray-400 mb-4">Block Vehicle</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
             <Label>Vehicle</Label>
@@ -136,7 +136,7 @@ export default function AvailabilityPage() {
           <button
             onClick={addBlock}
             disabled={saving || !form.vehicle_id || !form.start_date || !form.end_date}
-            className="bg-[#407E3C] hover:bg-primary-hover text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors disabled:opacity-40 shadow-xs"
+            className="bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors disabled:opacity-40 shadow-xs"
           >
             {saving ? 'Saving…' : 'Block dates'}
           </button>
@@ -167,7 +167,7 @@ export default function AvailabilityPage() {
             <thead>
               <tr className="border-b border-[#E5E7EB] dark:border-gray-700 bg-[#F9FAFB] dark:bg-gray-800/50">
                 {['Vehicle', 'Period', 'Days', 'Reason', 'Status', ''].map((h) => (
-                  <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-[#9CA3AF] dark:text-gray-500 uppercase tracking-wider">{h}</th>
+                  <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-[#9CA3AF] dark:text-gray-500">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -191,7 +191,7 @@ export default function AvailabilityPage() {
                       {b.reason ?? <span className="text-[#D1D5DB] dark:text-gray-600">—</span>}
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full ${cls}`}>{label}</span>
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${cls}`}>{label}</span>
                     </td>
                     <td className="px-4 py-3 text-right">
                       {isConfirming ? (

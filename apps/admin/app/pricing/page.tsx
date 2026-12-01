@@ -15,10 +15,10 @@ function PricingSkeleton() {
 }
 
 function Label({ children }: { children: React.ReactNode }) {
-  return <label className="block text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider mb-1.5">{children}</label>
+  return <label className="block text-xs font-semibold text-text-muted dark:text-gray-400 mb-1.5">{children}</label>
 }
 
-const inputCls = 'w-full border border-[#E5E7EB] dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-text dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-[#407E3C] focus:border-transparent transition-colors'
+const inputCls = 'w-full border border-[#E5E7EB] dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 text-text dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent transition-colors'
 
 function getOverrideStatus(start: string, end: string): { label: string; cls: string } {
   const now = new Date()
@@ -151,7 +151,7 @@ export default function PricingPage() {
               <thead>
                 <tr className="border-b border-[#E5E7EB] dark:border-gray-700 bg-[#F9FAFB] dark:bg-gray-800/50">
                   {['Category', '€/day', 'Effective', 'Status', ''].map((h) => (
-                    <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-[#9CA3AF] dark:text-gray-500 uppercase tracking-wider">{h}</th>
+                    <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-[#9CA3AF] dark:text-gray-500">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -162,15 +162,15 @@ export default function PricingPage() {
                   return (
                     <tr key={r.id} className="border-b border-[#F3F4F6] dark:border-gray-800 last:border-0">
                       <td className="px-4 py-3 font-medium text-text dark:text-gray-100">{cat?.name ?? r.category_id}</td>
-                      <td className="px-4 py-3 font-bold text-[#407E3C]">{formatEUR(Number(r.base_rate_per_day))}</td>
+                      <td className="px-4 py-3 font-bold text-primary">{formatEUR(Number(r.base_rate_per_day))}</td>
                       <td className="px-4 py-3 text-text-muted dark:text-gray-400 text-xs font-mono">{r.effective_from?.split('T')[0]}</td>
                       <td className="px-4 py-3">
                         {isCurrent ? (
-                          <span className="inline-flex items-center gap-1 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full">
+                          <span className="inline-flex items-center gap-1 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-[10px] font-bold px-2 py-0.5 rounded-full">
                             <span className="w-1.5 h-1.5 rounded-full bg-green-500" />Current
                           </span>
                         ) : (
-                          <span className="text-[10px] font-medium text-[#9CA3AF] dark:text-gray-500 uppercase tracking-wide px-2 py-0.5 rounded-full bg-[#F3F4F6] dark:bg-gray-800">Superseded</span>
+                          <span className="text-[10px] font-medium text-[#9CA3AF] dark:text-gray-500 px-2 py-0.5 rounded-full bg-[#F3F4F6] dark:bg-gray-800">Superseded</span>
                         )}
                       </td>
                       <td className="px-4 py-3 text-right">
@@ -185,7 +185,7 @@ export default function PricingPage() {
         </div>
 
         <div className="bg-white dark:bg-gray-900 border border-[#E5E7EB] dark:border-gray-700 rounded-xl p-5 shadow-xs">
-          <p className="text-xs font-bold text-text-muted dark:text-gray-400 uppercase tracking-wider mb-4">Add Base Rate</p>
+          <p className="text-xs font-bold text-text-muted dark:text-gray-400 mb-4">Add Base Rate</p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <Label>Category</Label>
@@ -209,7 +209,7 @@ export default function PricingPage() {
             <button
               onClick={addRule}
               disabled={saving || !newRule.category_id || !newRule.base_rate_per_day}
-              className="bg-[#407E3C] hover:bg-primary-hover text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors disabled:opacity-40 shadow-xs"
+              className="bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors disabled:opacity-40 shadow-xs"
             >
               {saving ? 'Saving…' : 'Add rate'}
             </button>
@@ -237,7 +237,7 @@ export default function PricingPage() {
               <thead>
                 <tr className="border-b border-[#E5E7EB] dark:border-gray-700 bg-[#F9FAFB] dark:bg-gray-800/50">
                   {['Name', 'Period', 'Surcharge', 'Status', ''].map((h) => (
-                    <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-[#9CA3AF] dark:text-gray-500 uppercase tracking-wider">{h}</th>
+                    <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-[#9CA3AF] dark:text-gray-500">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -250,7 +250,7 @@ export default function PricingPage() {
                       <td className="px-4 py-3 text-text-muted dark:text-gray-400 text-xs whitespace-nowrap">{fmtDate(o.start_date)} – {fmtDate(o.end_date)}</td>
                       <td className="px-4 py-3 font-bold text-[#F97316]">+{o.surcharge_pct}%</td>
                       <td className="px-4 py-3">
-                        <span className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full ${cls}`}>{label}</span>
+                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${cls}`}>{label}</span>
                       </td>
                       <td className="px-4 py-3 text-right">
                         <DeleteActions id={o.id} onConfirm={() => deleteOverride(o.id)} />
@@ -264,7 +264,7 @@ export default function PricingPage() {
         </div>
 
         <div className="bg-white dark:bg-gray-900 border border-[#E5E7EB] dark:border-gray-700 rounded-xl p-5 shadow-xs">
-          <p className="text-xs font-bold text-text-muted dark:text-gray-400 uppercase tracking-wider mb-4">Add Override</p>
+          <p className="text-xs font-bold text-text-muted dark:text-gray-400 mb-4">Add Override</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <Label>Override name</Label>
@@ -291,7 +291,7 @@ export default function PricingPage() {
             <button
               onClick={addOverride}
               disabled={saving || !newOverride.name || !newOverride.start_date || !newOverride.end_date || !newOverride.surcharge_pct}
-              className="bg-[#407E3C] hover:bg-primary-hover text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors disabled:opacity-40 shadow-xs"
+              className="bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors disabled:opacity-40 shadow-xs"
             >
               {saving ? 'Saving…' : 'Add override'}
             </button>

@@ -87,37 +87,37 @@ export default function CorporatePage() {
               <p className="font-semibold text-text dark:text-gray-100 text-lg">{account.company_name}</p>
               {account.vat_number && <p className="text-sm text-text-muted dark:text-gray-400">VAT: {account.vat_number}</p>}
             </div>
-            <span className={`px-2 py-1 rounded-sm text-xs font-medium border ${account.is_active ? 'bg-[#F0FDF4] dark:bg-green-900/20 text-[#407E3C] border-[#BBF7D0] dark:border-green-800' : 'bg-red-50 dark:bg-red-900/20 text-error border-red-200 dark:border-red-800'}`}>
+            <span className={`px-2 py-1 rounded-sm text-xs font-medium border ${account.is_active ? 'bg-primary/8 dark:bg-primary/15 text-primary border-primary/25 dark:border-primary/40' : 'bg-red-50 dark:bg-red-900/20 text-error border-red-200 dark:border-red-800'}`}>
               {account.is_active ? 'Active' : 'Inactive'}
             </span>
           </div>
 
           <dl className="grid grid-cols-2 gap-4 text-sm">
             <div>
-              <dt className="text-text-muted dark:text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1">Discount</dt>
+              <dt className="text-text-muted dark:text-gray-400 text-xs font-semibold mb-1">Discount</dt>
               <dd className="font-medium text-text dark:text-gray-100">{account.discount_pct}%</dd>
             </div>
             <div>
-              <dt className="text-text-muted dark:text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1">Credit limit</dt>
+              <dt className="text-text-muted dark:text-gray-400 text-xs font-semibold mb-1">Credit limit</dt>
               <dd className="font-medium text-text dark:text-gray-100">{formatEUR(Number(account.credit_limit))}</dd>
             </div>
             <div>
-              <dt className="text-text-muted dark:text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1">Payment terms</dt>
+              <dt className="text-text-muted dark:text-gray-400 text-xs font-semibold mb-1">Payment terms</dt>
               <dd className="font-medium text-text dark:text-gray-100">{account.payment_terms_days} days</dd>
             </div>
             <div>
-              <dt className="text-text-muted dark:text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1">Billing email</dt>
+              <dt className="text-text-muted dark:text-gray-400 text-xs font-semibold mb-1">Billing email</dt>
               <dd className="font-medium text-text dark:text-gray-100 truncate">{account.billing_email}</dd>
             </div>
             {account.billing_address && (
               <div className="col-span-2">
-                <dt className="text-text-muted dark:text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1">Billing address</dt>
+                <dt className="text-text-muted dark:text-gray-400 text-xs font-semibold mb-1">Billing address</dt>
                 <dd className="font-medium text-text dark:text-gray-100">{account.billing_address}</dd>
               </div>
             )}
             {account.travel_policy && (
               <div className="col-span-2">
-                <dt className="text-text-muted dark:text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1">Travel policy</dt>
+                <dt className="text-text-muted dark:text-gray-400 text-xs font-semibold mb-1">Travel policy</dt>
                 <dd className="text-text dark:text-gray-200 text-sm whitespace-pre-wrap bg-[#F9FAFB] dark:bg-gray-800 rounded-sm p-3 border border-[#E5E7EB] dark:border-gray-700">
                   {account.travel_policy}
                 </dd>
@@ -136,8 +136,8 @@ export default function CorporatePage() {
   if (success) {
     return (
       <div className="card text-center py-10">
-        <div className="w-14 h-14 bg-[#F0FDF4] dark:bg-green-900/30 border-2 border-[#407E3C] rounded-full flex items-center justify-center mx-auto mb-4">
-          <svg className="w-7 h-7 text-[#407E3C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div className="w-14 h-14 bg-primary/8 dark:bg-primary/20 border-2 border-primary rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg className="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
           </svg>
         </div>

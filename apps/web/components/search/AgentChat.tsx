@@ -38,7 +38,7 @@ function VehicleCard({ vehicle, searchParams }: { vehicle: VehicleResult; search
   }
 
   return (
-    <div className="flex items-start justify-between gap-3 bg-white dark:bg-gray-800 border border-[#E5E7EB] dark:border-gray-700 rounded-xl p-3 hover:border-[#407E3C] transition-colors">
+    <div className="flex items-start justify-between gap-3 bg-white dark:bg-gray-800 border border-[#E5E7EB] dark:border-gray-700 rounded-xl p-3 hover:border-primary transition-colors">
       <div className="flex-1 min-w-0">
         <p className="text-sm font-semibold text-text dark:text-gray-100 truncate">
           {vehicle.make} {vehicle.model} <span className="font-normal text-text-muted">· {vehicle.year}</span>
@@ -54,11 +54,11 @@ function VehicleCard({ vehicle, searchParams }: { vehicle: VehicleResult; search
       </div>
       <div className="flex flex-col items-end gap-1.5 shrink-0">
         {vehicle.daily_rate !== null && (
-          <p className="text-sm font-bold text-[#407E3C]">€{vehicle.daily_rate}<span className="text-xs font-normal text-[#9CA3AF]">/day</span></p>
+          <p className="text-sm font-bold text-primary">€{vehicle.daily_rate}<span className="text-xs font-normal text-[#9CA3AF]">/day</span></p>
         )}
         <button
           onClick={handleBook}
-          className="text-xs font-semibold bg-[#407E3C] hover:bg-primary-hover text-white px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
+          className="text-xs font-semibold bg-primary hover:bg-primary-hover text-white px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
         >
           Book →
         </button>
@@ -158,7 +158,7 @@ export default function AgentChat({ onSearchParams }: AgentChatProps) {
       {/* Header */}
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
-          <span className="flex items-center gap-1.5 text-xs font-semibold text-[#407E3C] uppercase tracking-widest">
+          <span className="flex items-center gap-1.5 text-xs font-semibold text-primary">
             <svg className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
             </svg>
@@ -183,7 +183,7 @@ export default function AgentChat({ onSearchParams }: AgentChatProps) {
                 <div
                   className={`px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap ${
                     msg.role === 'user'
-                      ? 'bg-[#407E3C] text-white rounded-tr-sm'
+                      ? 'bg-primary text-white rounded-tr-sm'
                       : 'bg-[#F3F4F6] dark:bg-gray-700 text-text dark:text-gray-100 rounded-tl-sm'
                   }`}
                 >
@@ -212,9 +212,9 @@ export default function AgentChat({ onSearchParams }: AgentChatProps) {
             <div className="flex justify-start">
               <div className="bg-[#F3F4F6] dark:bg-gray-700 px-3.5 py-2.5 rounded-2xl rounded-tl-sm">
                 <span className="flex gap-1 items-center">
-                  <span className="w-1.5 h-1.5 bg-[#407E3C] rounded-full animate-bounce [animation-delay:-0.3s]" />
-                  <span className="w-1.5 h-1.5 bg-[#407E3C] rounded-full animate-bounce [animation-delay:-0.15s]" />
-                  <span className="w-1.5 h-1.5 bg-[#407E3C] rounded-full animate-bounce" />
+                  <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:-0.3s]" />
+                  <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:-0.15s]" />
+                  <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" />
                 </span>
               </div>
             </div>
@@ -240,7 +240,7 @@ export default function AgentChat({ onSearchParams }: AgentChatProps) {
                 setInput(chip)
                 setTimeout(() => inputRef.current?.focus(), 0)
               }}
-              className="text-xs px-3 py-1.5 rounded-full border border-[#407E3C]/40 text-[#407E3C] dark:text-[#5a9e56] bg-[#407E3C]/5 dark:bg-[#407E3C]/10 hover:bg-[#407E3C]/15 transition-colors font-medium"
+              className="text-xs px-3 py-1.5 rounded-full border border-primary/40 text-primary dark:text-primary-light bg-primary/5 dark:bg-primary/10 hover:bg-primary/15 transition-colors font-medium"
             >
               {chip}
             </button>
@@ -263,12 +263,12 @@ export default function AgentChat({ onSearchParams }: AgentChatProps) {
           }
           disabled={loading}
           maxLength={1000}
-          className="flex-1 border border-[#E5E7EB] dark:border-gray-600 rounded-lg px-4 py-2.5 text-sm text-text dark:text-gray-100 placeholder:text-[#9CA3AF] dark:placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-[#407E3C] focus:border-transparent transition-shadow bg-[#F9FAFB] dark:bg-gray-800"
+          className="flex-1 border border-[#E5E7EB] dark:border-gray-600 rounded-lg px-4 py-2.5 text-sm text-text dark:text-gray-100 placeholder:text-[#9CA3AF] dark:placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent transition-shadow bg-[#F9FAFB] dark:bg-gray-800"
         />
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="flex items-center gap-2 bg-[#407E3C] hover:bg-primary-hover disabled:opacity-40 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors whitespace-nowrap"
+          className="flex items-center gap-2 bg-primary hover:bg-primary-hover disabled:opacity-40 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors whitespace-nowrap"
         >
           {loading ? (
             <>

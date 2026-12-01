@@ -54,7 +54,7 @@ export default function CookieBanner() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-start sm:items-center gap-4">
         <p className="flex-1 text-sm text-[#374151] dark:text-gray-300">
           We use strictly necessary cookies to keep you logged in and process your bookings. We do not use advertising or tracking cookies.{' '}
-          <Link href="/privacy" className="text-[#407E3C] hover:underline font-medium">
+          <Link href="/privacy" className="text-primary hover:underline font-medium">
             Privacy Policy
           </Link>
         </p>
@@ -67,7 +67,7 @@ export default function CookieBanner() {
           </button>
           <button
             onClick={accept}
-            className="px-4 py-2 text-sm font-semibold bg-[#407E3C] hover:bg-primary-hover text-white rounded-lg transition-colors"
+            className="px-4 py-2 text-sm font-semibold bg-primary hover:bg-primary-hover text-white rounded-lg transition-colors"
           >
             Accept
           </button>

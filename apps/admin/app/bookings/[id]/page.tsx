@@ -25,7 +25,7 @@ const NEXT_STATUSES: Record<string, string[]> = {
   payment_failed: ['pending', 'cancelled'],
 }
 
-const inputCls = 'w-full border border-[#E5E7EB] dark:border-gray-600 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-gray-800 text-text dark:text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-[#407E3C] focus:border-transparent transition-colors'
+const inputCls = 'w-full border border-[#E5E7EB] dark:border-gray-600 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-gray-800 text-text dark:text-gray-100 focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent transition-colors'
 
 function DetailSkeleton() {
   return (
@@ -43,7 +43,7 @@ function DetailSkeleton() {
 }
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <p className="text-[10px] font-bold text-[#9CA3AF] dark:text-gray-500 uppercase tracking-widest mb-3">{children}</p>
+  return <p className="text-[10px] font-bold text-[#9CA3AF] dark:text-gray-500 mb-3">{children}</p>
 }
 
 export default function BookingDetailPage(props: { params: Promise<{ id: string }> }) {
@@ -153,7 +153,7 @@ export default function BookingDetailPage(props: { params: Promise<{ id: string 
                     })}
                     <div className="flex justify-between font-semibold pt-2 border-t border-[#F3F4F6] dark:border-gray-800 mt-1">
                       <span className="text-text dark:text-gray-100">Total</span>
-                      <span className="text-[#407E3C]">{formatEUR(Number(booking.total_price))}</span>
+                      <span className="text-primary">{formatEUR(Number(booking.total_price))}</span>
                     </div>
                   </div>
                 </div>
@@ -185,7 +185,7 @@ export default function BookingDetailPage(props: { params: Promise<{ id: string 
               {/* AI policy */}
               {booking.ai_policy_decision && (
                 <details className="bg-white dark:bg-gray-900 border border-[#E5E7EB] dark:border-gray-700 rounded-xl p-5">
-                  <summary className="text-[10px] font-bold text-[#9CA3AF] dark:text-gray-500 uppercase tracking-widest cursor-pointer">AI Policy Decision</summary>
+                  <summary className="text-[10px] font-bold text-[#9CA3AF] dark:text-gray-500 cursor-pointer">AI Policy Decision</summary>
                   <pre className="mt-3 text-xs text-text dark:text-gray-300 whitespace-pre-wrap bg-[#F9FAFB] dark:bg-gray-800 rounded-lg p-3 overflow-auto">{JSON.stringify(booking.ai_policy_decision, null, 2)}</pre>
                 </details>
               )}
@@ -209,7 +209,7 @@ export default function BookingDetailPage(props: { params: Promise<{ id: string 
                   <button
                     onClick={handleUpdate}
                     disabled={saving}
-                    className="bg-[#407E3C] hover:bg-primary-hover text-white font-semibold px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50 shadow-xs"
+                    className="bg-primary hover:bg-primary-hover text-white font-semibold px-5 py-2 rounded-lg text-sm transition-colors disabled:opacity-50 shadow-xs"
                   >
                     {saving ? 'Saving…' : 'Update booking'}
                   </button>

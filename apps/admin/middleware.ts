@@ -15,8 +15,8 @@ function buildCspHeader(nonce: string): string {
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' data: https://fonts.gstatic.com", // data: = the calendar's built-in icon font (arrows)
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self' data:", // data: = the calendar's built-in icon font (arrows)
     "img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com",
     "connect-src 'self' https://*.supabase.co https://*.ingest.sentry.io https://*.ingest.de.sentry.io https://*.ingest.us.sentry.io",
     "object-src 'none'",

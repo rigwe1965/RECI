@@ -126,7 +126,7 @@ export default function FleetPage() {
         </div>
         <Link
           href="/fleet/new"
-          className="inline-flex items-center gap-2 bg-[#407E3C] hover:bg-primary-hover text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors shadow-xs"
+          className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors shadow-xs"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -146,7 +146,7 @@ export default function FleetPage() {
       {error && (
         <div className="flex flex-col items-center justify-center py-16 text-center">
           <p className="text-text-muted dark:text-gray-400 text-sm mb-3">{error}</p>
-          <button onClick={() => loadVehicles(page)} className="text-sm font-semibold text-[#407E3C] hover:underline">Try again</button>
+          <button onClick={() => loadVehicles(page)} className="text-sm font-semibold text-primary hover:underline">Try again</button>
         </div>
       )}
 
@@ -172,7 +172,7 @@ export default function FleetPage() {
                     </p>
                     <p className="text-xs text-text-muted dark:text-gray-400 font-mono mt-0.5">{v.registration_plate}</p>
                   </div>
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide shrink-0 ${
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
                     v.is_active
                       ? 'bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-400'
                       : 'bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400'
@@ -202,7 +202,7 @@ export default function FleetPage() {
                   if (!sev) return null
                   const km = (v.mileage ?? 0) - (v.last_service_mileage ?? 0)
                   return (
-                    <Link href="/maintenance" className={`flex items-center gap-1.5 mb-3 px-2 py-1 rounded-md border text-[10px] font-bold uppercase tracking-wide w-fit ${MAINT_STYLE[sev]}`}>
+                    <Link href="/maintenance" className={`flex items-center gap-1.5 mb-3 px-2 py-1 rounded-md border text-[10px] font-bold w-fit ${MAINT_STYLE[sev]}`}>
                       <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M12 3a9 9 0 100 18A9 9 0 0012 3z" /></svg>
                       {sev} — {km.toLocaleString()} km overdue
                     </Link>
@@ -221,7 +221,7 @@ export default function FleetPage() {
                   <div className="flex gap-2">
                     <button
                       onClick={() => router.push(`/fleet/${v.id}`)}
-                      className="flex-1 border border-[#407E3C] text-[#407E3C] text-xs font-semibold py-2 rounded-lg hover:bg-[#F0FDF4] dark:hover:bg-[#407E3C]/10 transition-colors"
+                      className="flex-1 border border-primary text-primary text-xs font-semibold py-2 rounded-lg hover:bg-primary/8 dark:hover:bg-primary/10 transition-colors"
                     >
                       Edit
                     </button>

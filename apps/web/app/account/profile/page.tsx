@@ -108,7 +108,7 @@ export default function ProfilePage() {
             <div className="flex items-center gap-2 mt-1">
               <span className="text-xs text-text-muted dark:text-gray-400 capitalize">{profile?.role?.replace('_', ' ')}</span>
               {profile?.licence_verified && (
-                <span className="inline-flex items-center px-1.5 py-0.5 rounded-sm text-xs font-medium bg-[#F0FDF4] dark:bg-green-900/30 text-[#407E3C]">
+                <span className="inline-flex items-center px-1.5 py-0.5 rounded-sm text-xs font-medium bg-primary/8 dark:bg-primary/20 text-primary">
                   Verified Driver
                 </span>
               )}
@@ -146,7 +146,7 @@ export default function ProfilePage() {
             <p className="text-sm text-error bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-sm px-3 py-2">{error}</p>
           )}
           {saved && (
-            <p className="text-sm text-[#407E3C] bg-[#F0FDF4] dark:bg-green-900/20 border border-[#BBF7D0] dark:border-green-800 rounded-sm px-3 py-2">
+            <p className="text-sm text-primary bg-primary/8 dark:bg-primary/15 border border-primary/25 dark:border-primary/40 rounded-sm px-3 py-2">
               Profile saved.
             </p>
           )}

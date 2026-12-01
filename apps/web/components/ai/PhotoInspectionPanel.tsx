@@ -41,7 +41,7 @@ export default function PhotoInspectionPanel({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <p className="text-xs font-semibold text-text-muted dark:text-gray-400 uppercase tracking-wider text-center">
+      <p className="text-xs font-semibold text-text-muted dark:text-gray-400 text-center">
         {ANGLE_ICONS[angle]} {ANGLE_LABELS[angle]}
       </p>
 
@@ -59,7 +59,7 @@ export default function PhotoInspectionPanel({
         htmlFor={`photo-${angle}`}
         className={`relative aspect-4/3 rounded-card overflow-hidden cursor-pointer border-2 transition-colors flex items-center justify-center ${
           preview
-            ? 'border-[#407E3C]'
+            ? 'border-primary'
             : 'border-dashed border-[#E5E7EB] dark:border-gray-600 hover:border-primary/50 bg-[#F9FAFB] dark:bg-gray-800'
         } ${disabled ? 'opacity-50 pointer-events-none' : ''}`}
       >
@@ -96,8 +96,8 @@ export default function PhotoInspectionPanel({
 
       {preview && (
         <div className="flex items-center justify-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-[#407E3C]" />
-          <span className="text-xs text-[#407E3C] font-medium">Captured</span>
+          <span className="w-2 h-2 rounded-full bg-primary" />
+          <span className="text-xs text-primary font-medium">Captured</span>
         </div>
       )}
     </div>
