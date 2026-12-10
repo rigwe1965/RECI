@@ -5,6 +5,7 @@ All notable changes to RECI Transport. Follows [Keep a Changelog](https://keepac
 ## [Unreleased]
 
 ### Added
+- Tab icon for the web and admin apps (`app/favicon.ico`, a white car on the default brand green): every first visit asked for `/favicon.ico` and got a 404. Next.js links it itself and both middlewares already skip it (#50).
 - README, LICENSE, SECURITY.md, this changelog, a pull request template and Dependabot config (project standard).
 - White-label branding settings (`NEXT_PUBLIC_BRAND_*`), footer settings and a per-deployment vehicle licence (off unless `LICENCE_ENFORCEMENT=1`).
 
