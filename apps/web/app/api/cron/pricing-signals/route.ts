@@ -9,8 +9,18 @@ function safeCompare(a: string, b: string): boolean {
   return bufA.length === bufB.length && timingSafeEqual(bufA, bufB)
 }
 
+// Vercel Cron calls with GET and "Authorization: Bearer <CRON_SECRET>".
+// Manual runs may POST with the x-cron-secret header.
+export async function GET(request: NextRequest) {
+  const auth = request.headers.get('authorization')
+  return run(auth?.startsWith('Bearer ') ? auth.slice('Bearer '.length) : null)
+}
+
 export async function POST(request: NextRequest) {
-  const secret = request.headers.get('x-cron-secret')
+  return run(request.headers.get('x-cron-secret'))
+}
+
+async function run(secret: string | null) {
   const cronSecret = process.env.CRON_SECRET
   if (!secret || !cronSecret || !safeCompare(secret, cronSecret)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
