@@ -52,7 +52,7 @@ export default function ConversationalSearch({ onResult }: Props) {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>What are you looking for?</Text>
+      <Text style={styles.label}>AI assistant: what are you looking for?</Text>
       <View style={styles.row}>
         <TextInput
           style={styles.input}

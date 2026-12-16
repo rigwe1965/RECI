@@ -105,7 +105,7 @@ export default function ExtraSelector({ extras, days, recommendations = [] }: Ex
     <div className="space-y-6">
       {recommendations.length > 0 && (
         <div className="flex items-center gap-2 text-xs text-primary font-medium">
-          <span>Extras suggested based on your trip dates and vehicle</span>
+          <span>Extras suggested by AI based on your trip dates and vehicle</span>
         </div>
       )}
 
