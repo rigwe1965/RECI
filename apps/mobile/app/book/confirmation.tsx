@@ -88,6 +88,7 @@ export default function ConfirmationScreen() {
       {tripExpanded && tripData && (
         <View style={styles.tripCard}>
           <Text style={styles.tripTitle}>Trip Co-pilot</Text>
+          <Text style={styles.tripText}>Created by AI. Please check the details before you travel.</Text>
           <Text style={styles.tripText}>{tripData.summary}</Text>
 
           <Text style={styles.tripSubtitle}>Fuel Estimate</Text>

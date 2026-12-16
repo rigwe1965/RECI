@@ -132,6 +132,8 @@ export default function TripCopilot({
       </button>
 
       <div className="px-4 pb-4 space-y-4 border-t border-[#E5E7EB] dark:border-gray-700">
+        <p className="pt-3 text-xs text-text-muted dark:text-gray-400">Created by AI. Please check the details before you travel.</p>
+
         {/* Route summary */}
         <div className="pt-3">
           <p className="text-xs font-semibold text-text-muted dark:text-gray-400 mb-1">Route</p>
