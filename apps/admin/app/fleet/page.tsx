@@ -69,6 +69,7 @@ export default function FleetPage() {
   const router = useRouter()
   const [vehicles, setVehicles] = useState<VehicleRow[]>([])
   const [total, setTotal] = useState(0)
+  const [activeTotal, setActiveTotal] = useState(0)
   const [page, setPage] = useState(1)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -84,6 +85,7 @@ export default function FleetPage() {
       const data = await res.json()
       setVehicles(Array.isArray(data.vehicles) ? data.vehicles : [])
       setTotal(data.total ?? 0)
+      setActiveTotal(data.active_total ?? 0)
     } catch {
       setError('Failed to load vehicles. Please refresh.')
       setVehicles([])
@@ -119,8 +121,8 @@ export default function FleetPage() {
           <h1 className="text-2xl font-bold text-text dark:text-gray-100 tracking-tight">Fleet</h1>
           {!loading && (
             <p className="text-sm text-text-muted dark:text-gray-400 mt-0.5">
-              {vehicles.filter(v => v.is_active).length} active
-              {vehicles.filter(v => !v.is_active).length > 0 && ` · ${vehicles.filter(v => !v.is_active).length} inactive`}
+              {activeTotal} active
+              {total > activeTotal && ` · ${total - activeTotal} inactive`}
             </p>
           )}
         </div>

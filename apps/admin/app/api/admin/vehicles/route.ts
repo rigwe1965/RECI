@@ -39,7 +39,15 @@ export const GET = withAdminAuth(async (request: NextRequest) => {
     .range(from, to)
 
   if (error) return adminErrorResponse('admin/vehicles', error)
-  return NextResponse.json({ vehicles: data, total: count ?? 0, page, per_page: perPage })
+
+  // Counted over the whole fleet, not only the requested page
+  const { count: activeCount, error: activeError } = await supabase
+    .from('vehicles')
+    .select('*', { count: 'exact', head: true })
+    .eq('is_active', true)
+
+  if (activeError) return adminErrorResponse('admin/vehicles', activeError)
+  return NextResponse.json({ vehicles: data, total: count ?? 0, active_total: activeCount ?? 0, page, per_page: perPage })
 })
 
 export const POST = withAdminAuth(async (request: NextRequest) => {
